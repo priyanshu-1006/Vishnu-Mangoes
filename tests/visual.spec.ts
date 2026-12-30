@@ -76,8 +76,13 @@ test("responsive brand, catalogue skeleton and motion preferences", async ({ pag
   await mkdir(screenshots, { recursive: true });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
-  await expect(page.getByRole("banner").getByRole("link", { name: "Vishnu Mangoes" })).toBeVisible();
-  await expect(page.locator(".brand-mark")).toHaveCount(2);
+  const headerBrand = page.getByRole("banner").getByRole("link", { name: /^Vishnu Mangoes$/i });
+  await expect(headerBrand.getByText("Vishnu", { exact: true })).toBeVisible();
+  await expect(headerBrand.getByText("Mangoes", { exact: true })).toBeVisible();
+  await expect(headerBrand.locator("img")).toHaveAttribute("src", "/images/vishnu-mangoes-logo.webp");
+  await expect(headerBrand.locator("img")).toHaveAttribute("alt", "");
+  await expect(page.getByRole("contentinfo").getByRole("img", { name: "Vishnu Mangoes" })).toHaveAttribute("src", "/images/vishnu-mangoes-logo.webp");
+  await expect(page.locator('link[rel="icon"]')).toHaveAttribute("href", /\/icon\.png/);
   await expect(page.getByRole("heading", { name: "A taste of summer." })).toBeVisible();
   const typed = await page.locator(".hero-typed").evaluate((phrase) => {
     const letters = Array.from(phrase.querySelectorAll(".hero-letter"));

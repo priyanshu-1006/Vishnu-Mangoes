@@ -83,7 +83,7 @@ Duplicate JPEG and MP4 files, promotional screenshots or graphics, and the unrel
 
 ## Brand, fonts and icons
 
-The original mango emblem and live-text wordmark appear in the header and footer. The emblem also appears as the browser icon and closing-section graphic. [Vector browser icon](../app/icon.svg).
+The supplied [Vishnu Mangoes Premium Logo](<../public/images/Vishnu Mangoes Premium Logo.png>) appears in the header, footer and closing section. The website uses a 256 × 256 WebP of the original artwork and a matching 96 × 96 PNG for the browser icon. [Website logo](../public/images/vishnu-mangoes-logo.webp) · [Browser icon](../app/icon.png).
 
 The typography uses a local Fraunces display cut and Manrope. The Fraunces files were derived from the Fontsource Latin standard instances, with the roman fixed at weight 600 and optical size 48, and the italic fixed at weight 540 and optical size 68. The italic subset covers the hero’s “summer.” accent. [Fraunces SIL Open Font License](../app/fonts/Fraunces-OFL.txt).
 

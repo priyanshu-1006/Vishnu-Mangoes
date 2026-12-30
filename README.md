@@ -34,7 +34,7 @@ Run three isolated mobile benchmarks per theme against the production build with
 - `lib/catalog.ts` contains the typed sample products, prices in paise, fruit search terms, retail and wholesale variants, and image references.
 - `lib/site.ts` contains the brand and owner-provided positioning. `lib/gallery.ts` maps the owner’s photography and video clips.
 - `app/globals.css` defines the evergreen, ivory, cream and mango-gold tokens, locally served Fraunces and Manrope fonts, layout, focus styles and responsive rules.
-- `components/brand.tsx` contains the mango emblem and wordmark. The browser icon is in `app/icon.svg`.
+- `components/brand.tsx` renders the supplied logo across the site. The matching browser icon is in `app/icon.png`.
 - `public/images` contains optimized photographs and hero layers. `public/videos` holds silent copies of the selected owner videos, with descriptions in the gallery. The original handoff and media remain in their original folders.
 
 ## Demo boundaries

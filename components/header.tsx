@@ -116,7 +116,7 @@ export function Header() {
   return (
     <header className="site-header">
       <div className="wrap header-inner">
-        <Brand />
+        <Brand showName />
         <nav className="desktop-nav" aria-label="Main navigation"><NavLinks pathname={pathname} /></nav>
         <div className="header-actions">
           <ThemeToggle />

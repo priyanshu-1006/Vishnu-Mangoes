@@ -55,7 +55,6 @@
 :root[data-theme="light"] .site-header .icon-button:hover { background: #f5eddb; }
 :root[data-theme="light"] .theme-toggle { color: #355b40; background: #f3eddc; }
 :root[data-theme="light"] .theme-toggle:hover { border-color: #b99d63; }
-:root[data-theme="light"] .wordmark .brand-mark { color: #a66209; --mark-leaf: #47734a; --mark-vein: #f8efd7; }
 :root[data-theme="light"] .page-banner { color: var(--ink); background: #f3eedc; }
 :root[data-theme="light"] .page-banner .eyebrow { color: #6b531f; }
 :root[data-theme="light"] .page-banner p { color: var(--muted); }
@@ -101,7 +100,7 @@
 .daylight-story-photo img { width: 100%; height: 100%; object-fit: cover; }
 .daylight-story-copy p { max-width: 39ch; color: var(--muted); margin-block: 12px 19px; }
 :root[data-theme="light"] .closing { background: #ffe7a6; color: #173627; }
-:root[data-theme="light"] .closing-mark { color: #ad7814; --mark-vein: #ffe7a6; opacity: 0.15; }
+:root[data-theme="light"] .closing-mark { mix-blend-mode: multiply; opacity: 0.15; }
 :root[data-theme="light"] .site-footer { background: #f7f0dd; color: #18372b; }
 :root[data-theme="light"] :is(.footer-brand, .footer-bottom) { border-color: #dacfb2; }
 :root[data-theme="light"] :is(.footer-brand p, .footer-grid nav a, .footer-bottom) { color: #40594b; }
@@ -172,15 +171,6 @@
 @container storefront (width < 37.5rem) {
   .shopping-grid { grid-template-columns: 1fr; }
   .shopping-option { min-height: 79px; }
-}
-@container storefront (width < 22rem) {
-  .header-inner .wordmark { gap: 5px; }
-  .header-inner .brand-mark { width: 28px; height: 28px; }
-  .header-inner .brand-type span:first-child { font-size: 1.05rem; }
-  .header-inner .brand-type span:last-child { font-size: 0.46rem; }
-}
-@container storefront (width < 19.25rem) {
-  .header-inner .brand-type { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
 @media (orientation: landscape) and (max-height: 32rem) {
   @container storefront (38rem <= width < 48rem) {

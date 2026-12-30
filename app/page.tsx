@@ -2,7 +2,7 @@ import { RouteLink as Link } from "@/components/route-transition";
 import type { CSSProperties } from "react";
 import { ArrowRight, Boxes, Gift, Leaf, Phone, ShoppingBag } from "lucide-react";
 import { DeferredPicture } from "@/components/deferred-picture";
-import { MangoMark } from "@/components/brand";
+import { BrandLogo } from "@/components/brand";
 import { ProductCard } from "@/components/product-card";
 import { products } from "@/lib/catalog";
 import { site } from "@/lib/site";
@@ -119,7 +119,7 @@ export default function HomePage() {
       </section>
 
       <section className="closing">
-        <MangoMark className="closing-mark" />
+        <BrandLogo className="closing-mark" decorative />
         <div className="wrap">
           <h2>Ready for mango season?</h2>
           <Link className="button button-primary" href="/shop">Explore the shop <ArrowRight size={18} aria-hidden="true" /></Link>

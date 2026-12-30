@@ -16,7 +16,7 @@
 | Owner gallery | [390 px](screenshots/gallery-390.jpg), [1440 px](screenshots/gallery-1440.jpg) |
 | Shop while loading | [390 px](screenshots/loading-shop-390.jpg) |
 
-The Playwright suite renders the production build in Chrome with local web fonts. It checks viewport and component overflow, live hero copy and primary CTA placement, deferred images and the reduced-motion preference. The homepage follows the reference’s evergreen hero, gold CTAs, cream shortcuts, three featured varieties on desktop, editorial split and dark closing section. The header and footer use the existing mango emblem and wordmark. The gallery uses the owner’s media.
+The Playwright suite renders the production build in Chrome with local web fonts. It checks viewport and component overflow, live hero copy and primary CTA placement, deferred images and the reduced-motion preference. The homepage follows the reference’s evergreen hero, gold CTAs, cream shortcuts, three featured varieties on desktop, editorial split and dark closing section. The supplied premium logo appears in the header and footer in both themes, with a matching browser icon. The gallery uses the owner’s media.
 
 ## Reflow and loading design
 
@@ -48,11 +48,11 @@ Each theme measurement uses a fresh Chrome context at 390 CSS px and 2× device 
 
 | Metric | Dark homepage | Light homepage |
 | --- | --- | --- |
-| Largest Contentful Paint | 1.87 s | 1.85 s |
-| Load CLS | 0.016 | 0.016 |
+| Largest Contentful Paint | 2.51 s | 1.54 s |
+| Load CLS | 0.000 | 0.016 |
 | Mobile hero transfer | 115.8 KB for two layers | 31.6 KB |
 | Desktop hero transfer | 598.0 KB for two layers | 110.7 KB |
 
-Both snapshots met the PRD's 2.5 s LCP and 0.1 CLS goals. Neither first load requested the other theme's hero or offscreen product photos. The tree and fruit sprites total 31.7 KB and load during navigation. These are Chrome lab measurements.
+The light homepage met the PRD's 2.5 s LCP goal. The dark homepage was 12 ms over it in this run. Both themes met the 0.1 CLS goal. Neither first load requested the other theme's hero or offscreen product photos. The tree and fruit sprites total 31.7 KB and load during navigation. These are Chrome lab measurements.
 
 The previous gift-box-based design measured 1.78 s after its reflow improvements, compared with a 4.51 s baseline before optimization. Field INP and physical-device measurements remain pending.
