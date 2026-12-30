@@ -37,7 +37,7 @@ Internal page links, global search and browser history display the mango-tree tr
 | F02 | Price ranges are optional and unpriced packs show Ask for price. Checkout saves a named enquiry with the current products and quantities before opening its WhatsApp message. |
 | A01 | Checked keyboard navigation, dialog focus and restoration, Escape, semantic headings and labels, contrast rules and reduced motion. Axe runs WCAG 2 and 2.1 A/AA checks across nine routes, the search dialog and the daylight homepage. |
 | P01 | Responsive WebP assets, intrinsic image dimensions, lazy loading for below-fold photography, and on-demand silent owner video. The mobile first-load snapshot below records timing under throttling. |
-| T01 | ESLint, TypeScript, the production build and all 14 Playwright tests passed with the isolated PostgreSQL test database. |
+| T01 | ESLint, TypeScript, the production build and all 15 Playwright tests passed with the isolated PostgreSQL test database. The Render Blueprint passed schema validation. |
 | D01 | The README, tokens in `app/globals.css`, photo manifest, review images and launch checklist cover the client handoff. |
 | S01 / I01 | Owner sign-in, server-side availability validation and retry deduplication are verified locally. Production database setup and the first live WhatsApp test are covered in the [launch checklist](launch-checklist.md). |
 

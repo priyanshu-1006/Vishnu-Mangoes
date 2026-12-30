@@ -12,7 +12,7 @@
 
 - [ ] Confirm the packs and starting availability. Add approved price ranges through the owner panel when ready.
 - [ ] Confirm delivery areas, fees, minimum quantities and replacement terms. Approve the privacy notice, enquiry retention and who can access order data.
-- [ ] Use a Vercel plan that supports commercial sites. Attach the production PostgreSQL database, apply the schema, set production secrets and verify backups. The current `vercel.json` pauses automatic builds from `main` while the production environment is configured.
+- [ ] Set up the hosted web service and its PostgreSQL database. The single-service Render Blueprint applies the schema during build and uses Neon for data storage. See the [deployment instructions](../README.md#deploy-manually-on-render-with-neon). Use a suitable production plan for the commercial launch, set the secrets, and verify database backups.
 - [ ] Run a real enquiry from a phone to the official WhatsApp account with the owner’s approval. Match the reference in the admin panel, verify app and web handoff and retire the test enquiry as appropriate.
 - [ ] Enable search indexing and set the approved canonical domain after publication approval.
 

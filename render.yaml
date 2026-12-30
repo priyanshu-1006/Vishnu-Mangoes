@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: vishnu-mangoes
+    runtime: node
+    plan: free
+    region: singapore
+    branch: main
+    buildCommand: npm ci --include=dev && npm run db:setup -- --hosted && npm run build
+    startCommand: npm start -- --hostname 0.0.0.0
+    healthCheckPath: /robots.txt
+    envVars:
+      - key: NODE_VERSION
+        value: "24.x"
+      - key: DATABASE_URL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: ADMIN_SESSION_SECRET
+        generateValue: true

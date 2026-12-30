@@ -18,7 +18,7 @@ Open [the storefront](http://localhost:3000/) or [the owner panel](http://localh
 
 | Server variable | Purpose |
 | --- | --- |
-| `DATABASE_URL` | PostgreSQL connection string. Use a pooled, TLS-enabled connection for Vercel. |
+| `DATABASE_URL` | PostgreSQL connection string. Use a pooled, TLS-enabled connection for hosted deployments. |
 | `ADMIN_PASSWORD` | Owner-only password, at least 16 characters. |
 | `ADMIN_SESSION_SECRET` | Independent random secret, at least 32 characters. Generate it with a password manager. |
 
@@ -33,12 +33,27 @@ Keep these values in the environment or an ignored local file. Rotating either a
 
 The website stores cart selections in the browser. Checkout stores the customer’s entered name and immutable item details in PostgreSQL. Delivery information and payment arrangements are handled in the chat.
 
-## Publish on Vercel
+## Deploy manually on Render with Neon
 
-1. Connect the repository to the approved Vercel project and attach an approved PostgreSQL database, such as Neon through Vercel Marketplace.
+Deploy the website and API together as one Render Node Web Service. [Render Next.js guide](https://render.com/docs/deploy-nextjs)
+
+1. Create a project on [Neon Free](https://neon.com/) and copy its **pooled** PostgreSQL connection string from **Connect**, keeping the TLS settings in the URL. Select Singapore if available to keep the database near the web service.
+2. In [Render](https://dashboard.render.com/), choose **New → Blueprint**, connect `priyanshu-1006/Vishnu-Mangoes`, and select `main`. The root `render.yaml` defines one Free Node 24 web service in Singapore.
+3. In the Blueprint setup, provide `DATABASE_URL` and a private `ADMIN_PASSWORD` of at least 16 characters. Render generates `ADMIN_SESSION_SECRET`. The build installs dependencies, applies the additive PostgreSQL schema, and builds Next.js.
+4. Open the assigned `onrender.com` URL. Sign in at `/admin`, check the catalogue, and verify that a test cart saves an enquiry before WhatsApp opens.
+
+If you create a **Web Service** manually instead of importing the Blueprint, copy its build command, start command and health check from `render.yaml`. Use the Free compute plan and enter all three secrets in the service's Environment tab.
+
+Render Free is intended for previews and testing. The web service sleeps after 15 minutes without traffic and can take about a minute to start. This setup keeps enquiries in Neon across service restarts. Render's own Free Postgres expires after 30 days. [Render Free limits](https://render.com/docs/free) · [Neon Free limits](https://neon.com/docs/introduction/plans)
+
+## Publish commercially on Vercel
+
+Vercel can run the same app with its serverless Next.js runtime. Commercial hosting needs an eligible Vercel plan. Git-triggered deployments from `main` are paused in `vercel.json`, so a Render release push cannot change the Vercel site. [Vercel plan terms](https://vercel.com/legal/terms)
+
+1. Connect the repository to the Vercel project and attach PostgreSQL, such as Neon through Vercel Marketplace.
 2. Configure the three environment variables per environment. Use a separate database for preview and production.
 3. From a trusted machine with the intended `DATABASE_URL` set, run `npm run db:setup` before deploying. The schema script is additive and can be rerun.
-4. Verify owner sign-in, database persistence and a test enquiry using the approved domain. Keep customer data private and agree a retention and backup policy before advertising the site. Search indexing is disabled pending launch approval.
+4. Deploy manually, then verify owner sign-in, database persistence and a test enquiry on the deployed domain.
 
 ## Verify changes
 

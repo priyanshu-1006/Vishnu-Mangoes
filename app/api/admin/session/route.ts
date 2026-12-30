@@ -1,7 +1,7 @@
 import { cookies } from "next/headers";
 import { adminConfigured, adminCookie, adminSessionSeconds, correctPassword, issueAdminSession } from "@/lib/admin-session";
 import { attempt, databaseOrNull } from "@/lib/database";
-import { failure, jsonInput, requestBucket, sameOrigin } from "@/lib/request";
+import { failure, isSecureRequest, jsonInput, requestBucket, sameOrigin } from "@/lib/request";
 
 export async function POST(request: Request) {
   if (!sameOrigin(request)) return failure("Sign in from the admin page.", 403);
@@ -13,7 +13,7 @@ export async function POST(request: Request) {
     if (!(await attempt(db, requestBucket(request, "signin"), 15, 8))) return failure("Too many sign-in attempts. Try again in 15 minutes.", 429);
     if (!correctPassword(parsed.password)) return failure("That password didn’t match.", 401);
     const store = await cookies();
-    store.set(adminCookie, issueAdminSession(), { httpOnly: true, secure: new URL(request.url).protocol === "https:" || Boolean(process.env.VERCEL), sameSite: "strict", path: "/", maxAge: adminSessionSeconds });
+    store.set(adminCookie, issueAdminSession(), { httpOnly: true, secure: isSecureRequest(request), sameSite: "strict", path: "/", maxAge: adminSessionSeconds });
     return Response.json({ ok: true }, { headers: { "Cache-Control": "no-store" } });
   } catch {
     return failure("Sign-in is temporarily unavailable.", 503);
