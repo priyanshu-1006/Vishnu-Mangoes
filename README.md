@@ -67,6 +67,14 @@ npm test
 
 Playwright starts the production server on loopback port 3190. Set `PLAYWRIGHT_CHROMIUM_CHANNEL=chrome` to use installed Chrome. For the admin and checkout integration test, set `DATABASE_URL` and `TEST_DATABASE_URL` to the same isolated loopback database with a name ending in `_test`. Run its schema setup and set `TEST_ADMIN_PASSWORD` to that server’s `ADMIN_PASSWORD`. The test intercepts WhatsApp and removes its test records.
 
+## Google Search Console
+
+The live storefront and sitemap use `https://www.vishnumangoes.in` as the canonical domain. Product availability updates refresh the sitemap. The cart and admin pages carry a `noindex` directive.
+
+1. Verify `vishnumangoes.in` as a **Domain** property in [Google Search Console](https://search.google.com/search-console) with the DNS record Google provides. For a **URL prefix** property at `https://www.vishnumangoes.in/`, the HTML tag option can use the token from its `content` attribute in Render's `GOOGLE_SITE_VERIFICATION` environment variable. Redeploy after adding the token.
+2. In **Sitemaps**, submit `https://www.vishnumangoes.in/sitemap.xml` for the Domain property, or `sitemap.xml` when Search Console pre-fills the exact `www` URL prefix.
+3. Use **URL inspection** to request indexing for the home page, `/shop` and `/our-story/nanhe-lal-chaurasiya`. Check the indexing report after Google has crawled the updated pages.
+
 - [Image inventory and licences](docs/asset-manifest.md)
 - [Launch checklist](docs/launch-checklist.md)
 - [Visual and functional verification](docs/qa.md)

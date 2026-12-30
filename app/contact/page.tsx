@@ -1,12 +1,13 @@
-import type { Metadata } from "next";
 import { RouteLink as Link } from "@/components/route-transition";
 import { ArrowRight, MessageCircle, Package, ShoppingBag } from "lucide-react";
 import { site, whatsappLink } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Contact and enquiries",
-  description: "Contact Vishnu Mangoes for retail fruit, gifting and wholesale enquiries.",
-};
+export const metadata = pageMetadata({
+  path: "/contact",
+  title: "Contact & Wholesale Enquiries in Mumbai",
+  description: "Contact Mumbai-based Vishnu Mangoes on +91 98921 42473 for Alphonso mangoes, seasonal fruit, retail orders and wholesale enquiries.",
+});
 
 const interests = [
   { id: "retail", name: "Retail enquiry", summary: "Fruit for home, personal orders or gifting.", shop: "/shop", Icon: ShoppingBag },
@@ -18,7 +19,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
   const selected = interests.find((item) => item.id === interest);
   return (
     <>
-      <section className="page-banner"><div className="wrap"><span className="eyebrow">Vishnu Mangoes</span><h1>Contact and enquiries</h1><p>Get help choosing fruit for your home, business or event.</p></div></section>
+      <section className="page-banner"><div className="wrap"><span className="eyebrow">Vishnu Mangoes</span><h1>Contact and enquiries</h1><p>Get help from our Mumbai team choosing fruit for your home, business or event.</p></div></section>
       <section className="wrap section contact-page">
         <div className="demo-notice">
           <h2>{selected ? selected.name : "Talk to us on WhatsApp"}</h2>

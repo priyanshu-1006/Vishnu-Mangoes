@@ -1,10 +1,11 @@
-import type { Metadata } from "next";
 import { RouteLink as Link } from "@/components/route-transition";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: "/policies",
   title: "Policies",
   description: "How Vishnu Mangoes handles website enquiries, prices and delivery details.",
-};
+});
 
 export default function PoliciesPage() {
   return (

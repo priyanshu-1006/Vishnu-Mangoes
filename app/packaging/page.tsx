@@ -1,12 +1,13 @@
-import type { Metadata } from "next";
 import { RouteLink as Link } from "@/components/route-transition";
 import { ArrowRight } from "lucide-react";
 import { Picture } from "@/components/photo";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Packaging options",
+export const metadata = pageMetadata({
+  path: "/packaging",
+  title: "Retail & Wholesale Mango Packaging",
   description: "Compare illustrative retail mango boxes and wholesale cartons, and see owner-supplied packing photos.",
-};
+});
 
 export default function PackagingPage() {
   return (

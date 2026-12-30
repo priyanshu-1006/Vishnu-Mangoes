@@ -11,7 +11,10 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
   try {
     const { id } = await params;
     const result = await updateCatalogueProduct(db, id, await jsonInput(request, 10000));
-    if (result.status === 200) revalidatePath("/");
+    if (result.status === 200) {
+      revalidatePath("/");
+      revalidatePath("/sitemap.xml");
+    }
     return Response.json(result, { status: result.status, headers: { "Cache-Control": "no-store" } });
   } catch {
     return failure("We couldn’t save the change. Please try again.", 503);

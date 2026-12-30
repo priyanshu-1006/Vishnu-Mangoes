@@ -1,5 +1,5 @@
 import { RouteLink as Link } from "./route-transition";
-import { site } from "@/lib/site";
+import { owner, site } from "@/lib/site";
 import { Brand } from "./brand";
 
 export function Footer() {
@@ -9,6 +9,7 @@ export function Footer() {
         <div className="footer-brand">
           <Brand />
           <p>{site.position}</p>
+          <p>{site.city}, {site.region}</p>
         </div>
         <nav aria-label="Shop links">
           <h2>Shop</h2>
@@ -19,6 +20,7 @@ export function Footer() {
         <nav aria-label="Brand links">
           <h2>Explore</h2>
           <Link href="/our-story">Our story</Link>
+          <Link href={owner.path}>Meet the owner</Link>
           <Link href="/gallery">Gallery</Link>
           <Link href="/packaging">Packaging options</Link>
           <Link href="/shop?channel=wholesale">Wholesale</Link>

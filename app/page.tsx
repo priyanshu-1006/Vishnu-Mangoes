@@ -4,8 +4,10 @@ import { ArrowRight, Boxes, Gift, Leaf, Phone, ShoppingBag } from "lucide-react"
 import { DeferredPicture } from "@/components/deferred-picture";
 import { BrandLogo } from "@/components/brand";
 import { ProductCard } from "@/components/product-card";
+import { StructuredData } from "@/components/structured-data";
 import { featuredProducts, readCatalogue } from "@/lib/catalogue-server";
 import { databaseOrNull } from "@/lib/database";
+import { homeDescription, homeTitle, organization, pageMetadata, website } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 const shortcuts = [
@@ -16,12 +18,13 @@ const shortcuts = [
 const heroAccent = "summer.";
 
 export const revalidate = 1800;
+export const metadata = pageMetadata({ path: "/", title: homeTitle, description: homeDescription });
 
 function ShoppingPaths({ theme }: { theme: "dark" | "light" }) {
   return (
     <section className={`shopping-paths section theme-${theme}-only`} aria-labelledby={`shopping-paths-${theme}`}>
       <div className="wrap">
-        <div className="section-heading paths-heading"><div><h2 id={`shopping-paths-${theme}`}>Shop your way</h2><p>Find fruit for your home, business or event.</p></div></div>
+        <div className="section-heading paths-heading"><div><h2 id={`shopping-paths-${theme}`}>Shop your way</h2><p>Browse mangoes and seasonal fruit from our Mumbai business, for home or wholesale.</p></div></div>
         <div className="shopping-grid">
           <Link className="shopping-option retail-option" href="/shop">
             <span className="shopping-icon"><ShoppingBag size={24} aria-hidden="true" /></span>
@@ -50,6 +53,7 @@ async function FeaturedSelection() {
 export default function HomePage() {
   return (
     <>
+      <StructuredData data={[website, organization]} />
       <section className="hero home-hero" aria-labelledby="hero-title">
         <div className="hero-scene theme-dark-only" aria-hidden="true">
           <div className="hero-backdrop" />

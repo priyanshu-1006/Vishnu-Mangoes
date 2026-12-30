@@ -1,10 +1,11 @@
-import type { Metadata } from "next";
 import { OwnerGallery } from "@/components/gallery";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Gallery",
+export const metadata = pageMetadata({
+  path: "/gallery",
+  title: "Mango & Packing Gallery",
   description: "See mangoes, packing sleeves and cartons in photos and videos shared by Vishnu Mangoes.",
-};
+});
 
 export default function GalleryPage() {
   return (

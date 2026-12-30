@@ -133,3 +133,4 @@ Cultivar labels were checked against the [APEDA mango profile](https://farmercon
 ## Transparent owner logo
 
 The shared logo at [vishnu-mangoes-logo.webp](../public/images/vishnu-mangoes-logo.webp) and the [browser icon](../app/icon.png) use a transparent background. ImageGen edited the supplied raster with this prompt: “Remove only the white paper-like background around and between the logo elements to genuine transparent alpha, including the blank region inside the oval strokes. Preserve original color, original mango and leaves, shape, placement, outline and lettering verbatim. Keep the white Mangoes lettering on its orange ribbon fully opaque, and keep the shiny mango highlight.”
+The owner-supplied portrait is `public/images/Owner.png`. The About section and owner profile use 640 px and 960 px WebP renditions in `public/images/story`, credited in-page as the portrait of Nanhe Lal Chaurasiya, owner of Vishnu Mangoes.
