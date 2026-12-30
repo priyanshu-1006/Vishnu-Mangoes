@@ -1,0 +1,130 @@
+import { RouteLink as Link } from "@/components/route-transition";
+import type { CSSProperties } from "react";
+import { ArrowRight, Boxes, Gift, Leaf, Phone, ShoppingBag } from "lucide-react";
+import { DeferredPicture } from "@/components/deferred-picture";
+import { MangoMark } from "@/components/brand";
+import { ProductCard } from "@/components/product-card";
+import { products } from "@/lib/catalog";
+import { site } from "@/lib/site";
+
+const shortcuts = [
+  { href: "#shop-mangoes", label: "Explore varieties", Icon: Leaf },
+  { href: "/packaging", label: "Packaging options", Icon: Gift },
+  { href: "/contact", label: "Contact us", Icon: Phone },
+];
+const heroAccent = "summer.";
+
+function ShoppingPaths({ theme }: { theme: "dark" | "light" }) {
+  return (
+    <section className={`shopping-paths section theme-${theme}-only`} aria-labelledby={`shopping-paths-${theme}`}>
+      <div className="wrap">
+        <div className="section-heading paths-heading"><div><h2 id={`shopping-paths-${theme}`}>Shop your way</h2><p>Find sample packs for your home, business or event.</p></div></div>
+        <div className="shopping-grid">
+          <Link className="shopping-option retail-option" href="/shop">
+            <span className="shopping-icon"><ShoppingBag size={24} aria-hidden="true" /></span>
+            <span className="shopping-option-copy"><strong>Retail fruit</strong><span>Smaller boxes for home and gifting.</span></span>
+            <ArrowRight className="shopping-arrow" size={22} aria-hidden="true" />
+          </Link>
+          <Link className="shopping-option wholesale-option" href="/shop?channel=wholesale">
+            <span className="shopping-icon"><Boxes size={24} aria-hidden="true" /></span>
+            <span className="shopping-option-copy"><strong>Wholesale fruit</strong><span>Larger packs for shops and events.</span></span>
+            <ArrowRight className="shopping-arrow" size={22} aria-hidden="true" />
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export default function HomePage() {
+  return (
+    <>
+      <section className="hero home-hero" aria-labelledby="hero-title">
+        <div className="hero-scene theme-dark-only" aria-hidden="true">
+          <div className="hero-backdrop" />
+          <div className="hero-gradient" />
+          <div className="hero-fruit" />
+        </div>
+        <div className="wrap hero-inner">
+          <div className="hero-copy">
+            <p className="eyebrow">{site.position}</p>
+            <h1 id="hero-title">
+              <span className="theme-dark-only">
+                A taste of{" "}<br />
+                <em className="hero-accent">
+                  <span className="sr-only">{heroAccent}</span>
+                  <span className="hero-typed" aria-hidden="true">
+                    {[...heroAccent].map((letter, index) => (
+                      <span className="hero-letter" key={index} style={{ "--letter-index": index } as CSSProperties}>{letter}</span>
+                    ))}
+                  </span>
+                </em>
+              </span>
+              <span className="theme-light-only">Make it{" "}<br />mango season.</span>
+            </h1>
+            <p className="hero-lead theme-dark-only">Discover the rich flavours of Indian mangoes.</p>
+            <p className="hero-lead theme-light-only">Explore Indian mango varieties, from rich Alphonso to fragrant Kesar, in sample retail and wholesale packs.</p>
+            <div className="hero-actions">
+              <Link className="button button-primary" href="/shop" prefetch={false}>Shop mangoes <ArrowRight size={19} aria-hidden="true" /></Link>
+              <Link className="hero-secondary theme-dark-only" href="#shop-mangoes">Explore our varieties</Link>
+              <Link className="hero-secondary theme-light-only" href="/shop?channel=wholesale">Browse wholesale</Link>
+            </div>
+          </div>
+          <div className="sunlit-hero-art theme-light-only" aria-hidden="true" />
+        </div>
+      </section>
+
+      <div className="shortcut-band theme-dark-only">
+        <nav className="wrap shortcut-links" aria-label="Explore Vishnu Mangoes">
+          {shortcuts.map(({ href, label, Icon }) => <Link href={href} key={href} prefetch={false}><Icon size={26} strokeWidth={1.55} aria-hidden="true" />{label}</Link>)}
+        </nav>
+      </div>
+
+      <ShoppingPaths theme="light" />
+
+      <section className="section featured" id="shop-mangoes" aria-labelledby="featured-title">
+        <div className="wrap">
+          <div className="section-heading">
+            <div><span className="eyebrow">Demo catalogue</span><h2 id="featured-title">Shop mangoes</h2></div>
+            <Link className="text-link" href="/shop">View all <ArrowRight size={19} aria-hidden="true" /></Link>
+          </div>
+          <div className="product-grid">{products.map((product) => <ProductCard key={product.id} product={product} deferImage />)}</div>
+        </div>
+      </section>
+
+      <ShoppingPaths theme="dark" />
+
+      <section className="story-split theme-dark-only" aria-labelledby="story-title">
+        <DeferredPicture className="story-image" photo={{ src: "/images/story/mango-crate.webp", small: "/images/story/mango-crate-640.webp", mobile: { src: "/images/story/mango-crate-640.webp", width: 640 }, alt: "Golden mangoes nestled in a wooden crate on linen" }} width={1440} height={960} sizes="(min-width: 768px) 54vw, 100vw" />
+        <div className="story-copy">
+          <h2 id="story-title">Made for<br className="story-break" /> mango season</h2>
+          <p>Explore mango varieties, compare sample packs and see fruit packing shared by Vishnu Mangoes.</p>
+          <Link className="button button-primary" href="/our-story">Discover more <ArrowRight size={18} aria-hidden="true" /></Link>
+        </div>
+      </section>
+
+      <section className="daylight-story section theme-light-only" aria-labelledby="packing-title">
+        <div className="wrap daylight-story-inner">
+          <DeferredPicture className="daylight-story-photo" photo={{
+            src: "/images/gallery/sleeved-mangoes.webp",
+            small: "/images/gallery/sleeved-mangoes-640.webp",
+            alt: "Mangoes in yellow protective sleeves inside an open carton",
+          }} width={1200} height={540} sizes="(min-width: 768px) 52vw, 100vw" />
+          <div className="daylight-story-copy">
+            <h2 id="packing-title">A look inside the box</h2>
+            <p>See photos and videos of mangoes, sleeves and boxes shared by Vishnu Mangoes.</p>
+            <Link className="button button-outline" href="/gallery">Explore the gallery <ArrowRight size={18} aria-hidden="true" /></Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="closing">
+        <MangoMark className="closing-mark" />
+        <div className="wrap">
+          <h2>Ready for mango season?</h2>
+          <Link className="button button-primary" href="/shop">Explore the shop <ArrowRight size={18} aria-hidden="true" /></Link>
+        </div>
+      </section>
+    </>
+  );
+}

@@ -1,0 +1,12 @@
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+playwright-report/
+test-results/
+.vercel/
+/Media/
+/Vishnu_Mangoes_Codex_Handoff/
+/Vishnu_Mangoes_Codex_Handoff.zip
+.env*
+!.env.example
