@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { RouteLink as Link } from "@/components/route-transition";
-import { ArrowRight, Package, ShoppingBag } from "lucide-react";
+import { ArrowRight, MessageCircle, Package, ShoppingBag } from "lucide-react";
+import { site, whatsappLink } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact and enquiries",
-  description: "Preview retail fruit, gifting and wholesale enquiry options for Vishnu Mangoes.",
+  description: "Contact Vishnu Mangoes for retail fruit, gifting and wholesale enquiries.",
 };
 
 const interests = [
@@ -17,11 +18,12 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
   const selected = interests.find((item) => item.id === interest);
   return (
     <>
-      <section className="page-banner"><div className="wrap"><span className="eyebrow">Demo catalogue</span><h1>Contact and enquiries</h1><p>Explore retail and wholesale enquiry options for mangoes and other seasonal fruit.</p></div></section>
+      <section className="page-banner"><div className="wrap"><span className="eyebrow">Vishnu Mangoes</span><h1>Contact and enquiries</h1><p>Get help choosing fruit for your home, business or event.</p></div></section>
       <section className="wrap section contact-page">
         <div className="demo-notice">
-          <h2>{selected ? `${selected.name} preview` : "Enquiry preview"}</h2>
-          <p>{selected && `${selected.summary} `}Verified contact details are pending. This preview does not collect or submit enquiries.</p>
+          <h2>{selected ? selected.name : "Talk to us on WhatsApp"}</h2>
+          <p>{selected && `${selected.summary} `}For an order enquiry, add your selections to the cart and continue from there.</p>
+          <a className="text-link contact-whatsapp" href={whatsappLink()}><MessageCircle size={18} aria-hidden="true" /> {site.whatsappDisplay}</a>
         </div>
         <div className="enquiry-grid">
           {interests.map(({ id, Icon, name, summary, shop }) => (

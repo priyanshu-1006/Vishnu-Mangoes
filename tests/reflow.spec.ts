@@ -65,7 +65,7 @@ test("mobile and tablet layouts reflow between breakpoints", async ({ browser, b
     await expect(page.locator(".hero-fruit")).toBeInViewport();
     await page.screenshot({ path: "docs/screenshots/home-landscape-667.jpg", type: "jpeg", quality: 82 });
     await page.getByRole("button", { name: "Search", exact: true }).click();
-    const search = page.getByRole("dialog", { name: "Search mangoes" });
+    const search = page.getByRole("dialog", { name: "Search mangoes and fruit" });
     await expect(search.getByRole("searchbox")).toBeFocused();
     expect(await search.evaluate((dialog) => dialog.getBoundingClientRect().bottom)).toBeLessThanOrEqual(375);
     await page.keyboard.press("Escape");

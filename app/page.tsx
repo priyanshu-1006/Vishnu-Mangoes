@@ -1,10 +1,11 @@
 import { RouteLink as Link } from "@/components/route-transition";
-import type { CSSProperties } from "react";
+import { Suspense, type CSSProperties } from "react";
 import { ArrowRight, Boxes, Gift, Leaf, Phone, ShoppingBag } from "lucide-react";
 import { DeferredPicture } from "@/components/deferred-picture";
 import { BrandLogo } from "@/components/brand";
 import { ProductCard } from "@/components/product-card";
-import { products } from "@/lib/catalog";
+import { featuredProducts, readCatalogue } from "@/lib/catalogue-server";
+import { databaseOrNull } from "@/lib/database";
 import { site } from "@/lib/site";
 
 const shortcuts = [
@@ -14,11 +15,13 @@ const shortcuts = [
 ];
 const heroAccent = "summer.";
 
+export const revalidate = 1800;
+
 function ShoppingPaths({ theme }: { theme: "dark" | "light" }) {
   return (
     <section className={`shopping-paths section theme-${theme}-only`} aria-labelledby={`shopping-paths-${theme}`}>
       <div className="wrap">
-        <div className="section-heading paths-heading"><div><h2 id={`shopping-paths-${theme}`}>Shop your way</h2><p>Find sample packs for your home, business or event.</p></div></div>
+        <div className="section-heading paths-heading"><div><h2 id={`shopping-paths-${theme}`}>Shop your way</h2><p>Find fruit for your home, business or event.</p></div></div>
         <div className="shopping-grid">
           <Link className="shopping-option retail-option" href="/shop">
             <span className="shopping-icon"><ShoppingBag size={24} aria-hidden="true" /></span>
@@ -34,6 +37,14 @@ function ShoppingPaths({ theme }: { theme: "dark" | "light" }) {
       </div>
     </section>
   );
+}
+
+async function FeaturedSelection() {
+  const entries = await readCatalogue(databaseOrNull());
+  const products = featuredProducts(entries.map(({ product }) => product));
+  return products.length ? (
+    <div className="product-grid">{products.map((product) => <ProductCard key={product.id} product={product} deferImage />)}</div>
+  ) : <p className="muted">Explore the catalogue for our current selection.</p>;
 }
 
 export default function HomePage() {
@@ -63,7 +74,7 @@ export default function HomePage() {
               <span className="theme-light-only">Make it{" "}<br />mango season.</span>
             </h1>
             <p className="hero-lead theme-dark-only">Discover the rich flavours of Indian mangoes.</p>
-            <p className="hero-lead theme-light-only">Explore Indian mango varieties, from rich Alphonso to fragrant Kesar, in sample retail and wholesale packs.</p>
+            <p className="hero-lead theme-light-only">Explore Indian mango varieties, from rich Alphonso to fragrant Kesar, in retail and wholesale packs.</p>
             <div className="hero-actions">
               <Link className="button button-primary" href="/shop" prefetch={false}>Shop mangoes <ArrowRight size={19} aria-hidden="true" /></Link>
               <Link className="hero-secondary theme-dark-only" href="#shop-mangoes">Explore our varieties</Link>
@@ -85,10 +96,10 @@ export default function HomePage() {
       <section className="section featured" id="shop-mangoes" aria-labelledby="featured-title">
         <div className="wrap">
           <div className="section-heading">
-            <div><span className="eyebrow">Demo catalogue</span><h2 id="featured-title">Shop mangoes</h2></div>
+            <div><span className="eyebrow">Seasonal selection</span><h2 id="featured-title">Featured fruit</h2></div>
             <Link className="text-link" href="/shop">View all <ArrowRight size={19} aria-hidden="true" /></Link>
           </div>
-          <div className="product-grid">{products.map((product) => <ProductCard key={product.id} product={product} deferImage />)}</div>
+          <Suspense fallback={<div className="product-grid" aria-label="Loading featured fruit">{[0, 1, 2].map((i) => <div key={i} className="skeleton card-image" />)}</div>}><FeaturedSelection /></Suspense>
         </div>
       </section>
 
@@ -98,7 +109,7 @@ export default function HomePage() {
         <DeferredPicture className="story-image" photo={{ src: "/images/story/mango-crate.webp", small: "/images/story/mango-crate-640.webp", mobile: { src: "/images/story/mango-crate-640.webp", width: 640 }, alt: "Golden mangoes nestled in a wooden crate on linen" }} width={1440} height={960} sizes="(min-width: 768px) 54vw, 100vw" />
         <div className="story-copy">
           <h2 id="story-title">Made for<br className="story-break" /> mango season</h2>
-          <p>Explore mango varieties, compare sample packs and see fruit packing shared by Vishnu Mangoes.</p>
+          <p>Explore mango varieties, compare packs and see fruit packing shared by Vishnu Mangoes.</p>
           <Link className="button button-primary" href="/our-story">Discover more <ArrowRight size={18} aria-hidden="true" /></Link>
         </div>
       </section>

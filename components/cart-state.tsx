@@ -1,12 +1,10 @@
 "use client";
 
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
-import { products } from "@/lib/catalog";
-
-type Line = { variantId: string; quantity: number };
+import { cartLineLimit, quantityLimit, validQuantity, type CartLine } from "@/lib/catalog";
 
 interface Cart {
-  lines: Line[];
+  lines: CartLine[];
   ready: boolean;
   count: number;
   add: (variantId: string, quantity: number) => void;
@@ -14,40 +12,27 @@ interface Cart {
   remove: (variantId: string) => void;
 }
 
-export const quantityLimit = 99;
 const storageKey = "vishnu-mangoes.demo-cart.v1";
 const CartContext = createContext<Cart | null>(null);
 
-export function findCartVariant(variantId: string) {
-  for (const product of products) {
-    const variant = product.variants.find((item) => item.id === variantId && item.active);
-    if (variant) return { product, variant };
-  }
-  return undefined;
-}
-
-function validQuantity(quantity: unknown): quantity is number {
-  return typeof quantity === "number" && Number.isInteger(quantity) && quantity >= 1 && quantity <= quantityLimit;
-}
-
-function readCart(value: string | null): Line[] {
+function readCart(value: string | null): CartLine[] {
   try {
     const parsed: unknown = JSON.parse(value ?? "null");
     if (!Array.isArray(parsed)) return [];
     const byVariant = new Map<string, number>();
     for (const item of parsed) {
-      if (!item || typeof item.variantId !== "string" || !validQuantity(item.quantity) || !findCartVariant(item.variantId)) continue;
+      if (!item || typeof item.variantId !== "string" || !/^[a-z0-9-]{1,64}$/.test(item.variantId) || !validQuantity(item.quantity)) continue;
       const quantity = (byVariant.get(item.variantId) ?? 0) + item.quantity;
       byVariant.set(item.variantId, Math.min(quantity, quantityLimit));
     }
-    return Array.from(byVariant, ([variantId, quantity]) => ({ variantId, quantity }));
+    return Array.from(byVariant, ([variantId, quantity]) => ({ variantId, quantity })).slice(0, cartLineLimit);
   } catch {
     return [];
   }
 }
 
 export function CartProvider({ children }: { children: ReactNode }) {
-  const [lines, setLines] = useState<Line[]>([]);
+  const [lines, setLines] = useState<CartLine[]>([]);
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
@@ -55,7 +40,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       try {
         setLines(readCart(window.localStorage.getItem(storageKey)));
       } catch {
-        // Keep the in-memory demo usable if storage is blocked.
+        // Keep the in-memory cart usable if storage is blocked.
       }
       setReady(true);
     });
@@ -73,10 +58,10 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const count = lines.reduce((sum, line) => sum + line.quantity, 0);
 
   function add(variantId: string, quantity: number) {
-    if (!ready || !findCartVariant(variantId) || !validQuantity(quantity)) return;
+    if (!ready || !validQuantity(quantity)) return;
     setLines((current) => {
       const existing = current.find((line) => line.variantId === variantId);
-      if (!existing) return [...current, { variantId, quantity }];
+      if (!existing) return current.length < cartLineLimit ? [...current, { variantId, quantity }] : current;
       return current.map((line) => line.variantId === variantId
         ? { ...line, quantity: Math.min(line.quantity + quantity, quantityLimit) }
         : line);

@@ -10,3 +10,4 @@ test-results/
 /Vishnu_Mangoes_Codex_Handoff.zip
 .env*
 !.env.example
+/.local-data/

@@ -1,29 +1,37 @@
 "use client";
 
 import { RouteLink as Link } from "./route-transition";
-import { ArrowLeft, ArrowRight, Minus, Plus, Search, ShoppingBag, SlidersHorizontal } from "lucide-react";
-import { usePathname, useSearchParams } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
-import { availableVariants, channelFrom, money, productHref, searchProducts, type Channel, type Photo, type Product } from "@/lib/catalog";
-import { findCartVariant, quantityLimit, useCart } from "./cart-state";
+import { ArrowLeft, ArrowRight, MessageCircle, Minus, Plus, Search, ShoppingBag, SlidersHorizontal } from "lucide-react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { availableVariants, cartLineLimit, channelFrom, findCartVariant, priceRange, productHref, quantityLimit, searchableProducts, type Channel, type Photo, type Product } from "@/lib/catalog";
+import { useCart } from "./cart-state";
 import { Picture } from "./photo";
-import { ProductCard } from "./product-card";
+import { MissingPhoto, ProductCard } from "./product-card";
 import { CartSkeleton } from "./skeleton";
 
-export function ShopCatalogue() {
+export function ShopCatalogue({ products }: { products: Product[] }) {
   const pathname = usePathname();
   const params = useSearchParams();
   const channel = channelFrom(params.get("channel") ?? undefined);
   const query = params.get("q") ?? "";
   const searchInput = useRef<HTMLInputElement>(null);
   const variety = params.get("variety") ?? "";
+  const category = params.get("category") ?? "";
   const sort = params.get("sort") ?? "featured";
-  const channelProducts = searchProducts("", channel);
-  const matches = searchProducts(query, channel).filter((product) => !variety || product.variety === variety);
+  const categoryProducts = products.filter((product) => !category || product.category === category);
+  const channelProducts = searchableProducts(categoryProducts, "", channel);
+  const matches = searchableProducts(channelProducts, query).filter((product) => !variety || product.variety === variety);
+  if (sort === "featured") matches.sort((a, b) => Number(b.featured) - Number(a.featured));
   if (sort === "name") matches.sort((a, b) => a.name.localeCompare(b.name));
   if (sort === "price-asc" || sort === "price-desc") {
-    const min = (product: Product) => Math.min(...availableVariants(product, channel).map((variant) => variant.pricePaise));
-    matches.sort((a, b) => sort === "price-asc" ? min(a) - min(b) : min(b) - min(a));
+    const min = (product: Product) => Math.min(...availableVariants(product, channel).map((variant) => variant.pricePaise ?? Infinity));
+    matches.sort((a, b) => {
+      const left = min(a), right = min(b);
+      if (left === right) return 0;
+      if (left === Infinity || right === Infinity) return left === Infinity ? 1 : -1;
+      return sort === "price-asc" ? left - right : right - left;
+    });
   }
 
   function url(updates: Record<string, string>, currentParams = params.toString()) {
@@ -52,12 +60,17 @@ export function ShopCatalogue() {
         <Link href={url({ channel: "" })} scroll={false} aria-current={channel === "retail" ? "page" : undefined}>Retail</Link>
         <Link href={url({ channel: "wholesale" })} scroll={false} aria-current={channel === "wholesale" ? "page" : undefined}>Wholesale</Link>
       </nav>
-      <p className="channel-copy">{channel === "retail" ? "Browse sample mango boxes for home and gifting." : "Browse sample cartons for retailers, events and larger orders."}</p>
+      <p className="channel-copy">{channel === "retail" ? "Browse fruit for home, sharing and gifting." : "Browse bulk packs for retailers, events and businesses."}</p>
+      <nav className="catalogue-categories" aria-label="Product categories">
+        {[["", "All products"], ["mangoes", "Mangoes"], ["fruit", "Other fruit"]].map(([key, label]) => (
+          <Link key={label} href={url({ category: key, variety: "" })} scroll={false} aria-current={category === key ? "page" : undefined}>{label}</Link>
+        ))}
+      </nav>
       <div className="catalogue-controls">
         <div className="search-field" role="search" aria-label="Search shop">
           <Search size={20} aria-hidden="true" />
           <label className="sr-only" htmlFor="shop-search">Search shop</label>
-          <input ref={searchInput} id="shop-search" type="search" placeholder="Search mangoes" defaultValue={query} onChange={(event) => update("q", event.target.value)} />
+          <input ref={searchInput} id="shop-search" type="search" placeholder="Search mangoes or fruit" maxLength={120} defaultValue={query} onChange={(event) => update("q", event.target.value)} />
         </div>
         <div className="catalogue-selects">
           <label className="select-label"><SlidersHorizontal size={17} aria-hidden="true" /><span className="sr-only">Variety</span>
@@ -74,21 +87,21 @@ export function ShopCatalogue() {
           </label>
         </div>
       </div>
-      <p className="result-count" role="status">{matches.length} {matches.length === 1 ? "variety" : "varieties"}</p>
+      <p className="result-count" role="status">{matches.length} {matches.length === 1 ? "product" : "products"}</p>
       {matches.length ? (
         <>
-          <h2 className="sr-only">Mango varieties</h2>
+          <h2 className="sr-only">Catalogue results</h2>
           <div className="product-grid">{matches.map((product) => <ProductCard key={product.id} product={product} channel={channel} showPrice />)}</div>
         </>
       ) : (
         <div className="empty-state">
           <Search size={30} aria-hidden="true" />
-          <h2>No mangoes found</h2><p>Try a different variety or clear your search and filter.</p>
-          <Link href={url({ q: "", variety: "" })} scroll={false} className="button button-primary">Clear search and filter</Link>
+          <h2>No products found</h2><p>Try a different name or clear your search and filters.</p>
+          <Link href={url({ q: "", variety: "", category: "" })} scroll={false} className="button button-primary">Clear search and filter</Link>
         </div>
       )}
       <div className="market-callout">
-        <div><h2>Looking for other fruit?</h2><p>Ask about seasonal fruit for {channel === "retail" ? "home or gifting" : "wholesale or resale"} through the {channel} enquiry page.</p></div>
+        <div><h2>Need help with your selection?</h2><p>Ask about seasonal availability or packs for {channel === "retail" ? "home and gifting" : "wholesale and resale"}.</p></div>
         <Link className="button button-outline" href={`/contact?interest=${channel}`}>{channel === "retail" ? "Retail enquiry" : "Wholesale enquiry"} <ArrowRight size={17} aria-hidden="true" /></Link>
       </div>
     </section>
@@ -128,8 +141,8 @@ export function ProductDetail({ product, initialChannel }: { product: Product; i
   const [quantity, setQuantity] = useState(1);
   const [status, setStatus] = useState("");
   const cart = useCart();
-  const variants = availableVariants(product, channel);
-  const variant = variants.find((item) => item.id === variantId);
+  const variants = product.active ? availableVariants(product, channel) : [];
+  const variant = variants.find((item) => item.id === variantId) ?? (variants.length === 1 ? variants[0] : undefined);
   const photo = product.images[photoIndex];
 
   function changeChannel(next: Channel) {
@@ -143,32 +156,34 @@ export function ProductDetail({ product, initialChannel }: { product: Product; i
       <Link className="back-link text-link" href={channel === "wholesale" ? "/shop?channel=wholesale" : "/shop"}><ArrowLeft size={16} aria-hidden="true" /> Back to shop</Link>
       <div className="product-detail">
         <div>
-          <ProductPhoto key={photo.src} photo={photo} />
-          <div className="thumbnails" aria-label="Product photos">
+          {photo ? <ProductPhoto key={photo.src} photo={photo} /> : <MissingPhoto className="detail-photo" />}
+          {product.images.length > 1 && <div className="thumbnails" aria-label="Product photos">
             {product.images.map((item, index) => (
               <button key={item.src} type="button" className="thumbnail" aria-pressed={photoIndex === index} aria-label={index === 0 ? "Show mango photo" : "Show packaging photo"} onClick={() => setPhotoIndex(index)}>
                 <Picture photo={{ ...item, alt: "" }} sizes="84px" />
               </button>
             ))}
-          </div>
+          </div>}
+          {photo?.credit && <p className="photo-credit">Reference photo by <a href={photo.credit.source}>{photo.credit.author}</a>. {photo.credit.licenseUrl ? <a href={photo.credit.licenseUrl}>{photo.credit.license}</a> : photo.credit.license}. Resized and cropped for display.</p>}
         </div>
         <div className="detail-copy">
-          <span className="eyebrow">Demo catalogue</span>
+          <span className="eyebrow">{product.category === "mangoes" ? "Mango varieties" : "Fruit catalogue"}</span>
           <h1>{product.name}</h1>
+          {product.hindi && <p className="fruit-hindi" lang="hi">{product.hindi}</p>}
           <p className="page-lead">{product.description}</p>
           <div className="segmented" role="group" aria-label="Buying options">
             <button type="button" aria-pressed={channel === "retail"} onClick={() => changeChannel("retail")}>Retail</button>
             <button type="button" aria-pressed={channel === "wholesale"} onClick={() => changeChannel("wholesale")}>Wholesale</button>
           </div>
-          <fieldset className="variant-options">
-            <legend>Choose a {channel === "retail" ? "box" : "carton"}</legend>
+          {variants.length > 0 && <fieldset className="variant-options">
+            <legend>Choose a pack</legend>
             {variants.map((item) => (
               <label key={item.id} className="variant-option">
-                <input type="radio" name="variant" checked={variantId === item.id} onChange={() => { setVariantId(item.id); setStatus(""); }} />
-                <span>{item.label}</span><strong>{money(item.pricePaise)}</strong>
+                <input type="radio" name="variant" checked={variant?.id === item.id} onChange={() => { setVariantId(item.id); setStatus(""); }} />
+                <span>{item.label}</span><strong>{priceRange(item.pricePaise, item.maxPricePaise)}</strong>
               </label>
             ))}
-          </fieldset>
+          </fieldset>}
           {variants.length > 0 ? (
             <div className="add-row">
               <Stepper name="Quantity" value={quantity} onChange={setQuantity} />
@@ -178,18 +193,23 @@ export function ProductDetail({ product, initialChannel }: { product: Product; i
                 disabled={!variant || !cart.ready}
                 onClick={() => {
                   if (!variant) return;
-                  const remaining = quantityLimit - (cart.lines.find((line) => line.variantId === variant.id)?.quantity ?? 0);
+                  const existing = cart.lines.find((line) => line.variantId === variant.id);
+                  if (!existing && cart.lines.length >= cartLineLimit) {
+                    setStatus("Your cart is full. Remove an item before adding another.");
+                    return;
+                  }
+                  const remaining = quantityLimit - (existing?.quantity ?? 0);
                   if (quantity > remaining) {
-                    setStatus(remaining ? `You can add up to ${remaining} more of this option.` : "This option has reached the demo cart quantity limit.");
+                    setStatus(remaining ? `You can add up to ${remaining} more of this option.` : "This option has reached the cart quantity limit.");
                     return;
                   }
                   cart.add(variant.id, quantity);
-                  setStatus(`Added ${quantity} × ${variant.label} to your demo cart.`);
+                  setStatus(`Added ${quantity} × ${variant.label} to your cart.`);
                 }}
               ><ShoppingBag size={18} aria-hidden="true" /> Add to cart</button>
             </div>
-          ) : <p className="muted">This buying option has no sample packs available.</p>}
-          <div className="add-status" role="status">{status || (variant ? "Sample pack sizes and prices." : "Select a pack size to add it to your demo cart.")}</div>
+          ) : <p className="muted">{product.active ? "No packs are available for this buying option." : "This product is currently unavailable."}</p>}
+          <div className="add-status" role="status">{status || (variant ? "Final availability and price are confirmed on WhatsApp." : variants.length ? "Select a pack to add it to your cart." : "")}</div>
           {status.startsWith("Added") && <Link className="text-link cart-confirmation" href="/cart">View cart <ArrowRight size={16} aria-hidden="true" /></Link>}
         </div>
       </div>
@@ -197,51 +217,110 @@ export function ProductDetail({ product, initialChannel }: { product: Product; i
   );
 }
 
-export function CartView() {
+export function CartView({ products }: { products: Product[] }) {
   const cart = useCart();
+  const router = useRouter();
   const [status, setStatus] = useState("");
-  const items = cart.lines.flatMap((line) => {
-    const found = findCartVariant(line.variantId);
-    return found ? [{ ...line, ...found }] : [];
-  });
-  const subtotal = items.reduce((sum, item) => sum + item.variant.pricePaise * item.quantity, 0);
-  const interest = items.some(({ variant }) => variant.channel === "wholesale") ? "wholesale" : "retail";
+  const [name, setName] = useState("");
+  const [saving, setSaving] = useState(false);
+  const [checkoutError, setCheckoutError] = useState("");
+  const [handoff, setHandoff] = useState<{ reference: string; url: string } | null>(null);
+  const inFlight = useRef(false);
+  const draft = useRef<{ selection: string; id: string } | null>(null);
+  const items = cart.lines.map((line) => ({ ...line, match: findCartVariant(products, line.variantId) }));
+  const blocked = items.some(({ match }) => !match?.product.active || !match.variant.active);
+  const quoted = items.some(({ match }) => match?.variant.pricePaise == null);
+  let min = 0;
+  let max = 0;
+  for (const { match, quantity } of items) {
+    const variant = match?.variant;
+    if (variant?.pricePaise == null) continue;
+    min += variant.pricePaise * quantity;
+    max += (variant.maxPricePaise ?? variant.pricePaise) * quantity;
+  }
+  const selection = JSON.stringify([name.trim(), cart.lines]);
+
+  async function checkout(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (inFlight.current || blocked) return;
+    if (!name.trim()) {
+      setCheckoutError("Enter the name you’d like us to use.");
+      return;
+    }
+    inFlight.current = true;
+    setSaving(true);
+    setCheckoutError("");
+    try {
+      if (draft.current?.selection !== selection) draft.current = { selection, id: crypto.randomUUID() };
+      const response = await fetch("/api/orders", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: draft.current.id, name, lines: cart.lines }),
+      });
+      const result = await response.json() as { reference?: string; url?: string; error?: string };
+      if (!response.ok || !result.url || !result.reference) {
+        setCheckoutError(result.error ?? "We couldn’t save your enquiry. Please try again.");
+        if (response.status === 409) router.refresh();
+        return;
+      }
+      setHandoff({ reference: result.reference, url: result.url });
+      window.location.assign(result.url);
+    } catch {
+      setCheckoutError("We couldn’t open your enquiry. Your cart is still available. Please try again.");
+    } finally {
+      inFlight.current = false;
+      setSaving(false);
+    }
+  }
 
   return (
     <section className="wrap section cart-page">
-      <span className="eyebrow">Demo catalogue</span>
+      <span className="eyebrow">WhatsApp ordering</span>
       <h1>Your cart</h1>
-      <p className="page-lead">Review your sample selections for mango season.</p>
+      <p className="page-lead">Review your fruit and continue to WhatsApp to send your enquiry.</p>
       <p className="sr-only" role="status">{status}</p>
       {!cart.ready ? <CartSkeleton /> : !items.length ? (
         <div className="empty-state">
           <ShoppingBag size={32} aria-hidden="true" /><h2>Your cart is empty</h2>
-          <p>Explore the catalogue to add a box or carton.</p>
+          <p>Explore the catalogue and add fruit to get started.</p>
           <Link href="/shop" className="button button-primary">Explore the shop <ArrowRight size={17} aria-hidden="true" /></Link>
         </div>
       ) : (
         <div className="cart-layout">
           <ul className="cart-items">
-            {items.map(({ product, variant, quantity, variantId }) => (
-              <li className="cart-item" key={variantId}>
-                <Picture photo={product.images[0]} sizes="112px" />
-                <div className="cart-item-copy">
-                  <Link href={productHref(product, variant.channel)}>{product.name}</Link>
-                  <p>{variant.label} · {variant.channel === "retail" ? "Retail" : "Wholesale"}</p>
-                  <button className="remove-link" type="button" aria-label={`Remove ${product.name}, ${variant.label}`} onClick={() => { cart.remove(variantId); setStatus(`${product.name}, ${variant.label} removed.`); }}>Remove</button>
-                </div>
-                <div className="cart-item-actions">
-                  <Stepper name={`Quantity for ${product.name}, ${variant.label}`} value={quantity} onChange={(value) => { cart.update(variantId, value); setStatus(`${product.name} quantity updated to ${value}.`); }} />
-                  <strong className="line-total">{money(variant.pricePaise * quantity)}</strong>
-                </div>
-              </li>
-            ))}
+            {items.map(({ match, quantity, variantId }) => {
+              const { product, variant } = match ?? {};
+              const available = Boolean(product?.active && variant?.active);
+              const title = product?.name ?? "Removed product";
+              const photo = product?.images[0];
+              return (
+                <li className="cart-item" key={variantId}>
+                  {photo ? <Picture photo={photo} sizes="112px" /> : <MissingPhoto compact />}
+                  <div className="cart-item-copy">
+                    {product && variant ? <Link href={productHref(product, variant.channel)}>{title}</Link> : <strong>{title}</strong>}
+                    {variant && <p>{variant.label} · {variant.channel === "retail" ? "Retail" : "Wholesale"}</p>}
+                    {!available && <p className="checkout-error">Currently unavailable</p>}
+                    <button className="remove-link" type="button" aria-label={`Remove ${title}${variant ? `, ${variant.label}` : ""}`} onClick={() => { cart.remove(variantId); setHandoff(null); setStatus(`${title} removed.`); }}>Remove</button>
+                  </div>
+                  {available && variant && <div className="cart-item-actions">
+                    <Stepper name={`Quantity for ${title}, ${variant.label}`} value={quantity} onChange={(value) => { cart.update(variantId, value); setHandoff(null); setStatus(`${title} quantity updated to ${value}.`); }} />
+                    <strong className="line-total">{priceRange(variant.pricePaise === null ? null : variant.pricePaise * quantity, variant.maxPricePaise == null ? null : variant.maxPricePaise * quantity)}</strong>
+                  </div>}
+                </li>
+              );
+            })}
           </ul>
           <aside className="cart-summary" aria-labelledby="cart-summary-heading">
             <h2 id="cart-summary-heading">Cart summary</h2>
-            <div className="subtotal"><span>Demo subtotal</span><strong>{money(subtotal)}</strong></div>
-            <p>This preview uses sample prices. Order submission and payment are disabled.</p>
-            <Link href={`/contact?interest=${interest}`} className="button button-primary">View enquiry options <ArrowRight size={17} aria-hidden="true" /></Link>
+            <div className="subtotal"><span>{quoted ? "Price on request" : "Estimated subtotal"}</span><strong>{quoted ? "Ask on WhatsApp" : priceRange(min, max)}</strong></div>
+            <form className="checkout-form" onSubmit={checkout}>
+              <label htmlFor="checkout-name">What should we call you?</label>
+              <input id="checkout-name" value={name} onChange={(event) => { setName(event.target.value); setHandoff(null); }} autoComplete="given-name" placeholder="Your name" required maxLength={60} />
+              <p>We’ll save your name and cart with the enquiry. Send the prepared message in WhatsApp to confirm availability, pricing and delivery with our team.</p>
+              {blocked && <p className="checkout-error">Remove unavailable items to continue.</p>}
+              {checkoutError && <p className="checkout-error" role="alert">{checkoutError}</p>}
+              <button type="submit" className="button button-primary" disabled={saving || blocked}><MessageCircle size={18} aria-hidden="true" />{saving ? "Saving your enquiry…" : "Continue to WhatsApp"}</button>
+              {handoff && <p role="status">Enquiry {handoff.reference} saved. <a className="text-link" href={handoff.url}>Open WhatsApp</a></p>}
+            </form>
           </aside>
         </div>
       )}

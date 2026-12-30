@@ -9,7 +9,7 @@ import "./storefront-theme.css";
 
 export const metadata: Metadata = {
   title: { default: "Vishnu Mangoes | A taste of summer", template: "%s | Vishnu Mangoes" },
-  description: "Explore the Vishnu Mangoes demo catalogue, featuring Indian mango varieties and sample retail and wholesale packs.",
+  description: "Shop Indian mango varieties and fruit from Vishnu Mangoes. Browse retail and wholesale packs and enquire on WhatsApp.",
   robots: { index: false, follow: false },
 };
 

@@ -1,21 +1,46 @@
 # Vishnu Mangoes
 
-A client-review storefront for a Ratnagiri and Devgadh Alphonso mango specialist. Visitors can browse example retail boxes and wholesale cartons, search mango varieties, use a local demo cart and explore the owner’s fruit and packing gallery.
-
-The sun or moon button in the header switches between the evening and daylight homepages. Your choice is saved in the browser. A mango-tree animation marks navigation between storefront pages.
+A retail and wholesale fruit storefront for a Ratnagiri and Devgadh Alphonso mango specialist. Shoppers choose packs, review their cart and enter a name. The site saves one order enquiry and opens WhatsApp at **+91 98921 42473** with the complete list and reference. The shopper sends the prepared message in WhatsApp.
 
 ## Run locally
 
-Use Node.js 20.9 or newer and npm. Run these commands from this directory.
+Use Node.js 22 or newer and PostgreSQL. From the repository:
 
 ```bash
 npm ci
+cp .env.example .env.local
+# Fill in the values in .env.local.
+npm run db:setup
 npm run dev
 ```
 
-Open [the local storefront](http://localhost:3000). For a production build served locally, use `npm run build` followed by `npm run start`.
+Open [the storefront](http://localhost:3000/) or [the owner panel](http://localhost:3000/admin). The catalogue can be browsed without a database connection string. Checkout and owner sign-in require PostgreSQL.
 
-## Verify the preview
+| Server variable | Purpose |
+| --- | --- |
+| `DATABASE_URL` | PostgreSQL connection string. Use a pooled, TLS-enabled connection for Vercel. |
+| `ADMIN_PASSWORD` | Owner-only password, at least 16 characters. |
+| `ADMIN_SESSION_SECRET` | Independent random secret, at least 32 characters. Generate it with a password manager. |
+
+Keep these values in the environment or an ignored local file. Rotating either admin secret invalidates current admin sessions.
+
+## Owner workflow
+
+1. Open `/admin` and sign in.
+2. In **Catalogue**, open a product to update its name, descriptions, retail or wholesale pack labels, per-pack availability, price range, and homepage featured status. Leave prices blank to show **Ask for price**. Fill in only **Price from** to set one price.
+3. Save the product. Turn off **Available in shop** to pause it. Deleting removes it from the storefront while keeping historical enquiry lines intact.
+4. Check **Order enquiries** for the shopper’s name, timestamp, reference and item details. Match its reference to the incoming WhatsApp message. A saved enquiry indicates that the site prepared the handoff. The shopper sends it separately in WhatsApp.
+
+The website stores cart selections in the browser. Checkout stores the customer’s entered name and immutable item details in PostgreSQL. Delivery information and payment arrangements are handled in the chat.
+
+## Publish on Vercel
+
+1. Connect the repository to the approved Vercel project and attach an approved PostgreSQL database, such as Neon through Vercel Marketplace.
+2. Configure the three environment variables per environment. Use a separate database for preview and production.
+3. From a trusted machine with the intended `DATABASE_URL` set, run `npm run db:setup` before deploying. The schema script is additive and can be rerun.
+4. Verify owner sign-in, database persistence and a test enquiry using the approved domain. Keep customer data private and agree a retention and backup policy before advertising the site. Search indexing is disabled pending launch approval.
+
+## Verify changes
 
 ```bash
 npm run lint
@@ -25,22 +50,8 @@ npx playwright install chromium
 npm test
 ```
 
-The Playwright suite starts the production server on loopback port 3190. Set `PLAYWRIGHT_CHROMIUM_CHANNEL=chrome` to use an installed Chrome, or set `TEST_BASE_URL` to test a storefront you already started. `npm run test:visual` regenerates the review images in `docs/screenshots`.
+Playwright starts the production server on loopback port 3190. Set `PLAYWRIGHT_CHROMIUM_CHANNEL=chrome` to use installed Chrome. For the admin and checkout integration test, set `DATABASE_URL` and `TEST_DATABASE_URL` to the same isolated loopback database with a name ending in `_test`. Run its schema setup and set `TEST_ADMIN_PASSWORD` to that server’s `ADMIN_PASSWORD`. The test intercepts WhatsApp and removes its test records.
 
-Run three isolated mobile benchmarks per theme against the production build with `npm test -- --workers=1 --repeat-each=3 --grep "mobile first-load"`.
-
-## Edit products, media and design
-
-- `lib/catalog.ts` contains the typed sample products, prices in paise, fruit search terms, retail and wholesale variants, and image references.
-- `lib/site.ts` contains the brand and owner-provided positioning. `lib/gallery.ts` maps the owner’s photography and video clips.
-- `app/globals.css` defines the evergreen, ivory, cream and mango-gold tokens, locally served Fraunces and Manrope fonts, layout, focus styles and responsive rules.
-- `components/brand.tsx` renders the supplied logo across the site. The matching browser icon is in `app/icon.png`.
-- `public/images` contains optimized photographs and hero layers. `public/videos` holds silent copies of the selected owner videos, with descriptions in the gallery. The original handoff and media remain in their original folders.
-
-## Demo boundaries
-
-P0 requires no environment variables or database. The browser stores only sample variant IDs and quantities. The demo catalogue is marked throughout the shopping flow, and the preview supplies no order submission, messaging, payment, analytics or customer-data collection. Search engines receive a preview indexing restriction. Business details and production services require approval before launch.
-
-- [Asset inventory and generation prompts](docs/asset-manifest.md)
-- [Launch checklist and desktop integration boundary](docs/launch-checklist.md)
+- [Image inventory and licences](docs/asset-manifest.md)
+- [Launch checklist](docs/launch-checklist.md)
 - [Visual and functional verification](docs/qa.md)

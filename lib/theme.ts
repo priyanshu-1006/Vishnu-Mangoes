@@ -22,10 +22,16 @@ export const themeBootScript = `(() => {
   if (location.pathname !== "/") return;
   const sources = ${JSON.stringify(heroSources)};
   const size = matchMedia("(width < 480px)").matches ? 0 : matchMedia("(width < 1024px)").matches ? 1 : 2;
-  const preload = document.createElement("link");
-  preload.rel = "preload";
-  preload.as = "image";
-  preload.fetchPriority = "high";
-  preload.href = sources[theme][size];
-  document.head.append(preload);
+  const images = [sources[theme][size]];
+  if (theme === "dark" && matchMedia("(width < 768px)").matches) {
+    images.unshift("/images/hero/evening-backdrop-640.webp");
+  }
+  for (const image of images) {
+    const preload = document.createElement("link");
+    preload.rel = "preload";
+    preload.as = "image";
+    preload.fetchPriority = "high";
+    preload.href = image;
+    document.head.append(preload);
+  }
 })();`;

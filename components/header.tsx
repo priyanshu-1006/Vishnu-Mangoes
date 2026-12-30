@@ -4,7 +4,7 @@ import { RouteLink as Link, useRouteTransition } from "./route-transition";
 import { usePathname, useRouter } from "next/navigation";
 import { ArrowRight, Menu, Search, ShoppingBag, X } from "lucide-react";
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { productHref, searchProducts } from "@/lib/catalog";
+import type { Photo } from "@/lib/catalog";
 import { Picture } from "./photo";
 import { useCart } from "./cart-state";
 import { Brand } from "./brand";
@@ -60,9 +60,29 @@ export function Modal({ title, onClose, children }: { title: string; onClose: ()
 
 function SearchPanel({ onClose }: { onClose: () => void }) {
   const [query, setQuery] = useState("");
+  const [results, setResults] = useState<{ query: string; count: number; products: { slug: string; name: string; hindi?: string; photo?: Photo }[] } | null>(null);
+  const [failed, setFailed] = useState(false);
   const router = useRouter();
   const start = useRouteTransition();
-  const matches = searchProducts(query);
+  const current = results?.query === query ? results : null;
+
+  useEffect(() => {
+    const abort = new AbortController();
+    const timer = window.setTimeout(async () => {
+      try {
+        const response = await fetch(`/api/catalogue?q=${encodeURIComponent(query)}`, { signal: abort.signal });
+        if (!response.ok) throw new Error();
+        const data = await response.json();
+        if (!abort.signal.aborted) {
+          setResults({ ...data, query });
+          setFailed(false);
+        }
+      } catch {
+        if (!abort.signal.aborted) setFailed(true);
+      }
+    }, query ? 140 : 0);
+    return () => { window.clearTimeout(timer); abort.abort(); };
+  }, [query]);
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -73,28 +93,28 @@ function SearchPanel({ onClose }: { onClose: () => void }) {
   }
 
   return (
-    <Modal title="Search mangoes" onClose={onClose}>
+    <Modal title="Search mangoes and fruit" onClose={onClose}>
       <form className="search-field" role="search" onSubmit={submit}>
         <Search size={20} aria-hidden="true" />
         <label className="sr-only" htmlFor="site-search">Search the catalogue</label>
-        <input id="site-search" type="search" placeholder="Try Alphonso or Kesar" value={query} onChange={(event) => setQuery(event.target.value)} data-initial-focus />
+        <input id="site-search" type="search" placeholder="Try Alphonso, Kesar or apple" value={query} maxLength={120} onChange={(event) => { setFailed(false); setQuery(event.target.value); }} data-initial-focus />
         {query && <button className="icon-button" type="button" aria-label="Clear search" onClick={() => { setQuery(""); document.getElementById("site-search")?.focus(); }}><X size={18} /></button>}
       </form>
       <p className="overlay-label" role="status">
-        {query.trim() ? `${matches.length} ${matches.length === 1 ? "result" : "results"} · Demo catalogue` : "Explore the demo catalogue"}
+        {failed ? "Search is temporarily unavailable" : !current ? "Searching…" : query.trim() ? `${current.count} ${current.count === 1 ? "result" : "results"}` : "Featured products"}
       </p>
-      {matches.length ? (
+      {current && (current.products.length ? (
         <ul className="search-results">
-          {matches.map((product) => (
-            <li key={product.id}>
-              <Link href={productHref(product)} onClick={onClose}>
-                <Picture photo={{ ...product.images[0], alt: "" }} sizes="64px" />
-                <span>{product.name}</span><ArrowRight size={18} aria-hidden="true" />
+          {current.products.map((product) => (
+            <li key={product.slug}>
+              <Link href={`/shop/${product.slug}`} onClick={onClose}>
+                {product.photo ? <Picture photo={{ ...product.photo, alt: "" }} sizes="64px" /> : <span aria-hidden="true" />}
+                <span>{product.name}{product.hindi && <small className="fruit-hindi" lang="hi"> {product.hindi}</small>}</span><ArrowRight size={18} aria-hidden="true" />
               </Link>
             </li>
           ))}
         </ul>
-      ) : <p className="muted">No mangoes match your search. Try a variety like Alphonso, Kesar or Banganapalli.</p>}
+      ) : <p className="muted">{query ? "No products match your search." : "Browse the catalogue to find more fruit."}</p>)}
       <Link className="text-link" href={query.trim() ? `/shop?q=${encodeURIComponent(query.trim())}` : "/shop"} onClick={onClose}>Open catalogue <ArrowRight size={17} aria-hidden="true" /></Link>
     </Modal>
   );

@@ -1,0 +1,358 @@
+{
+  "alphonso": {
+    "src": "/images/catalogue/alphonso.webp",
+    "alt": "Alphonso mango",
+    "credit": {
+      "author": "G patkar",
+      "source": "https://commons.wikimedia.org/wiki/File:Alphonso_mango.jpg",
+      "license": "Public domain"
+    },
+    "width": 652,
+    "height": 552
+  },
+  "apple": {
+    "src": "/images/catalogue/apple.webp",
+    "alt": "Apple reference photograph",
+    "credit": {
+      "author": "Abhijit Tembhekar from Mumbai, India",
+      "source": "https://commons.wikimedia.org/wiki/File:Red_Apple.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    "width": 960,
+    "height": 870,
+    "small": "/images/catalogue/apple-640.webp"
+  },
+  "avocado": {
+    "src": "/images/catalogue/avocado.webp",
+    "alt": "Avocado reference photograph",
+    "credit": {
+      "author": "Ivar Leidus",
+      "source": "https://commons.wikimedia.org/wiki/File:Avocado_Hass_-_single_and_halved.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "width": 960,
+    "height": 640,
+    "small": "/images/catalogue/avocado-640.webp"
+  },
+  "banana": {
+    "src": "/images/catalogue/banana.webp",
+    "alt": "A ripe yellow banana",
+    "credit": {
+      "author": "Evan-Amos",
+      "source": "https://commons.wikimedia.org/wiki/File:Banana-Single.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "width": 960,
+    "height": 846,
+    "small": "/images/catalogue/banana-640.webp"
+  },
+  "banganapalli": {
+    "src": "/images/catalogue/banganapalli.webp",
+    "alt": "Banganapalli mangoes",
+    "credit": {
+      "author": "Gnt at English Wikipedia",
+      "source": "https://commons.wikimedia.org/wiki/File:GntMango2.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "width": 960,
+    "height": 720,
+    "small": "/images/catalogue/banganapalli-640.webp"
+  },
+  "cherry": {
+    "src": "/images/catalogue/cherry.webp",
+    "alt": "Cherry reference photograph",
+    "credit": {
+      "author": "Benjamint444 , edited by Fir0002",
+      "source": "https://commons.wikimedia.org/wiki/File:Cherry_Stella444.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    "width": 960,
+    "height": 960,
+    "small": "/images/catalogue/cherry-640.webp"
+  },
+  "coconut": {
+    "src": "/images/catalogue/coconut.webp",
+    "alt": "Two opened coconut halves",
+    "credit": {
+      "author": "Clockery",
+      "source": "https://commons.wikimedia.org/wiki/File:Coconut_halves.JPG",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+    },
+    "width": 960,
+    "height": 720,
+    "small": "/images/catalogue/coconut-640.webp"
+  },
+  "dashehari": {
+    "src": "/images/catalogue/dashehari.webp",
+    "alt": "'Dasheri' mango (sliced)",
+    "credit": {
+      "author": "Salil Kumar Mukherjee",
+      "source": "https://commons.wikimedia.org/wiki/File:%27Dasheri%27_mango_(sliced).jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "width": 960,
+    "height": 921,
+    "small": "/images/catalogue/dashehari-640.webp"
+  },
+  "devgad-alphonso": {
+    "src": "/images/catalogue/devgad-alphonso.webp",
+    "alt": "A ripe Devgad Alphonso mango",
+    "credit": {
+      "author": "OmkarSapre",
+      "source": "https://commons.wikimedia.org/wiki/File:Devgad_Alphonso_Mango_Original_Pic_by_Devgad_Taluka_Mango_Growers_Co-op_Society.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "width": 864,
+    "height": 960,
+    "small": "/images/catalogue/devgad-alphonso-640.webp"
+  },
+  "dragon-fruit": {
+    "src": "/images/catalogue/dragon-fruit.webp",
+    "alt": "Dragon fruit reference photograph",
+    "credit": {
+      "author": "SMasters",
+      "source": "https://commons.wikimedia.org/wiki/File:Pitaya_cross_section_ed2.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "width": 960,
+    "height": 784,
+    "small": "/images/catalogue/dragon-fruit-640.webp"
+  },
+  "fig": {
+    "src": "/images/catalogue/fig.webp",
+    "alt": "Fig reference photograph",
+    "credit": {
+      "author": "Eric Hunt",
+      "source": "https://commons.wikimedia.org/wiki/File:Figs.jpg",
+      "license": "CC BY-SA 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5"
+    },
+    "width": 960,
+    "height": 638,
+    "small": "/images/catalogue/fig-640.webp"
+  },
+  "grapes": {
+    "src": "/images/catalogue/grapes.webp",
+    "alt": "Grapes, Rostov-on-Don, Russia",
+    "credit": {
+      "author": "Vyacheslav Argenberg",
+      "source": "https://commons.wikimedia.org/wiki/File:Grapes,_Rostov-on-Don,_Russia.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    "width": 960,
+    "height": 640,
+    "small": "/images/catalogue/grapes-640.webp"
+  },
+  "guava": {
+    "src": "/images/catalogue/guava.webp",
+    "alt": "Guava pink fruit",
+    "credit": {
+      "author": "Ivar Leidus",
+      "source": "https://commons.wikimedia.org/wiki/File:Guava_pink_fruit.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "width": 960,
+    "height": 640,
+    "small": "/images/catalogue/guava-640.webp"
+  },
+  "jamun": {
+    "src": "/images/catalogue/jamun.webp",
+    "alt": "Ripe dark jamun fruit",
+    "credit": {
+      "author": "Rajesh dangi at English Wikipedia",
+      "source": "https://commons.wikimedia.org/wiki/File:Ripe_jamun_fruits.jpg",
+      "license": "CC BY 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
+    },
+    "width": 960,
+    "height": 720,
+    "small": "/images/catalogue/jamun-640.webp"
+  },
+  "kesar": {
+    "src": "/images/catalogue/kesar.webp",
+    "alt": "Kesar variety mangoes",
+    "credit": {
+      "author": "Dr. Raju Kasambe",
+      "source": "https://commons.wikimedia.org/wiki/File:Mango_Kesar_Indian_variety_IMG_20230603_114021_(2).jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "width": 960,
+    "height": 576,
+    "small": "/images/catalogue/kesar-640.webp"
+  },
+  "kiwi": {
+    "src": "/images/catalogue/kiwi.webp",
+    "alt": "Kiwi reference photograph",
+    "credit": {
+      "author": "Luc Viatour",
+      "source": "https://commons.wikimedia.org/wiki/File:Kiwi_(Actinidia_chinensis)_1_Luc_Viatour.jpg",
+      "license": "CC BY-SA 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5"
+    },
+    "width": 960,
+    "height": 656,
+    "small": "/images/catalogue/kiwi-640.webp"
+  },
+  "langra": {
+    "src": "/images/catalogue/langra.webp",
+    "alt": "A 'Langra' mango",
+    "credit": {
+      "author": "Salil Kumar Mukherjee",
+      "source": "https://commons.wikimedia.org/wiki/File:A_%27Langra%27_mango.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "width": 960,
+    "height": 891,
+    "small": "/images/catalogue/langra-640.webp"
+  },
+  "lychee": {
+    "src": "/images/catalogue/lychee.webp",
+    "alt": "Lychee reference photograph",
+    "credit": {
+      "author": "B.navez",
+      "source": "https://commons.wikimedia.org/wiki/File:Litchi_chinensis_fruits.JPG",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    "width": 960,
+    "height": 720,
+    "small": "/images/catalogue/lychee-640.webp"
+  },
+  "muskmelon": {
+    "src": "/images/catalogue/muskmelon.webp",
+    "alt": "A whole and cut netted muskmelon",
+    "credit": {
+      "author": "Atomicbre at English Wikipedia",
+      "source": "https://commons.wikimedia.org/wiki/File:Cantaloupe_cut_and_whole.jpg",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+    },
+    "width": 960,
+    "height": 651,
+    "small": "/images/catalogue/muskmelon-640.webp"
+  },
+  "orange": {
+    "src": "/images/catalogue/orange.webp",
+    "alt": "Oranges - whole-halved-segment",
+    "credit": {
+      "author": "Ivar Leidus",
+      "source": "https://commons.wikimedia.org/wiki/File:Oranges_-_whole-halved-segment.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "width": 960,
+    "height": 640,
+    "small": "/images/catalogue/orange-640.webp"
+  },
+  "papaya": {
+    "src": "/images/catalogue/papaya.webp",
+    "alt": "Halved ripe papaya with orange flesh and black seeds",
+    "credit": {
+      "author": "Maksym Kozlenko",
+      "source": "https://commons.wikimedia.org/wiki/File:Papaya_cut_half.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "width": 960,
+    "height": 759,
+    "small": "/images/catalogue/papaya-640.webp"
+  },
+  "pear": {
+    "src": "/images/catalogue/pear.webp",
+    "alt": "Pear reference photograph",
+    "credit": {
+      "author": "Keith Weller",
+      "source": "https://commons.wikimedia.org/wiki/File:Pears.jpg",
+      "license": "Public domain"
+    },
+    "width": 630,
+    "height": 960
+  },
+  "pineapple": {
+    "src": "/images/catalogue/pineapple.webp",
+    "alt": "Freshly harvested pineapple fruit",
+    "credit": {
+      "author": "Attahokah",
+      "source": "https://commons.wikimedia.org/wiki/File:Freshly_harvested_pineapple.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "width": 960,
+    "height": 723,
+    "small": "/images/catalogue/pineapple-640.webp"
+  },
+  "pomegranate": {
+    "src": "/images/catalogue/pomegranate.webp",
+    "alt": "Pomegranate reference photograph",
+    "credit": {
+      "author": "Ivar Leidus",
+      "source": "https://commons.wikimedia.org/wiki/File:Pomegranate_fruit_-_whole_and_piece_with_arils.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "width": 960,
+    "height": 640,
+    "small": "/images/catalogue/pomegranate-640.webp"
+  },
+  "ratnagiri-alphonso": {
+    "src": "/images/catalogue/ratnagiri-alphonso.webp",
+    "alt": "Unripe Alphonso mangoes from Ratnagiri",
+    "credit": {
+      "author": "Ankit Main",
+      "source": "https://commons.wikimedia.org/wiki/File:Alphonso_Mango_In_a_non-ripe_state.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "width": 720,
+    "height": 960
+  },
+  "sapota": {
+    "src": "/images/catalogue/sapota.webp",
+    "alt": "Sapota reference photograph",
+    "credit": {
+      "author": "The original uploader was Sugeesh at Malayalam Wikipedia .",
+      "source": "https://commons.wikimedia.org/wiki/File:%E0%B4%B8%E0%B4%AA%E0%B5%8D%E0%B4%AA%E0%B5%8B%E0%B4%9F%E0%B5%8D%E0%B4%9F.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "width": 960,
+    "height": 774,
+    "small": "/images/catalogue/sapota-640.webp"
+  },
+  "strawberry": {
+    "src": "/images/catalogue/strawberry.webp",
+    "alt": "Strawberry reference photograph",
+    "credit": {
+      "author": "Paolo Neo",
+      "source": "https://commons.wikimedia.org/wiki/File:Strawberry_fruit.jpg",
+      "license": "Public domain"
+    },
+    "width": 717,
+    "height": 960
+  },
+  "watermelon": {
+    "src": "/images/catalogue/watermelon.webp",
+    "alt": "Taiwan 2009 Tainan City Organic Farm Watermelon FRD 7962",
+    "credit": {
+      "author": "Fred Hsu ( Wikipedia:User:Fred Hsu on en.wikipedia )",
+      "source": "https://commons.wikimedia.org/wiki/File:Taiwan_2009_Tainan_City_Organic_Farm_Watermelon_FRD_7962.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "width": 638,
+    "height": 960
+  }
+}

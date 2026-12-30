@@ -1,5 +1,4 @@
 import { RouteLink as Link } from "./route-transition";
-import { productHref, products } from "@/lib/catalog";
 import { site } from "@/lib/site";
 import { Brand } from "./brand";
 
@@ -14,7 +13,8 @@ export function Footer() {
         <nav aria-label="Shop links">
           <h2>Shop</h2>
           <Link href="/shop">All mangoes</Link>
-          {products.map((product) => <Link href={productHref(product)} key={product.id}>{product.name}</Link>)}
+          <Link href="/shop?category=fruit">Other fruit</Link>
+          <Link href="/shop?channel=wholesale">Bulk orders</Link>
         </nav>
         <nav aria-label="Brand links">
           <h2>Explore</h2>
@@ -30,7 +30,7 @@ export function Footer() {
           <Link href="/policies">Policies</Link>
         </nav>
       </div>
-      <div className="wrap footer-bottom"><span>© {site.name}</span>{site.demoMode && <span>Demo catalogue · Client preview</span>}</div>
+      <div className="wrap footer-bottom"><span>© {site.name}</span></div>
     </footer>
   );
 }

@@ -23,7 +23,7 @@ export default function StoryPage() {
         <Picture className="editorial-photo" photo={{ src: "/images/story/mango-crate.webp", small: "/images/story/mango-crate-640.webp", alt: "Editorial still life of golden mangoes in a wooden crate" }} width={1440} height={960} sizes="(min-width: 820px) 47vw, 92vw" eager />
         <div>
           <h2>For homes and fruit sellers</h2>
-          <p>Vishnu Mangoes specialises in Ratnagiri and Devgadh Alphonso mangoes. The shop preview lets you browse mango varieties and compare sample retail boxes and wholesale cartons.</p>
+          <p>Vishnu Mangoes specialises in Ratnagiri and Devgadh Alphonso mangoes. Browse mango varieties and seasonal fruit for retail and wholesale.</p>
           <p>In the gallery, you can see the fruit, packing and cartons in photos and video shared by Vishnu Mangoes.</p>
           <Link className="button button-primary" href="/gallery">View the gallery <ArrowRight size={18} aria-hidden="true" /></Link>
         </div>

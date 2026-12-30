@@ -123,3 +123,13 @@ The browser preloads the selected hero subject on a homepage visit. Theme CSS di
 ### Falling mango sprite
 
 > Use case illustration-story. One small ripe golden-orange Indian mango with very subtle sunset blush, a tiny brown stem and one slim curved deep-green attached leaf. Single premium fruit shop animation sprite for a mango dropping from a tree, isolated on genuine clean transparent alpha background. Bold simple recognizable asymmetrical realistic mango shape, refined painterly gouache botanical illustration with softly textured visual finish and vivid shiny gold center, clearly legible at icon size. Square centered image, complete fruit, tight clear silhouette, no additional fruit, no plate, no floor, no cast shadow, no backdrop, no halo or checkerboard, no text or logo.
+
+## Live catalogue reference photographs
+
+Catalogue photos are locally resized WebP reproductions of source photographs. The image records in [catalogue-photos.json](../lib/catalogue-photos.json) list each source, author and licence. The product pages credit the authors and indicate resizing and cropping. Share-alike image derivatives retain the listed image licence. The source photographs show representative fruit. They do not identify the owner’s current lot.
+
+Cultivar labels were checked against the [APEDA mango profile](https://farmerconnect.apeda.gov.in/Home/Seasonfavorites?CropID=9) and [Indian Alphonso GI record](https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/139). The reference photo of Ratnagiri Alphonso shows fruit before ripening. Kerala Happus and Malavi Mango keep the owner’s trade names and display Photo pending until the supplier images arrive.
+
+## Transparent owner logo
+
+The shared logo at [vishnu-mangoes-logo.webp](../public/images/vishnu-mangoes-logo.webp) and the [browser icon](../app/icon.png) use a transparent background. ImageGen edited the supplied raster with this prompt: “Remove only the white paper-like background around and between the logo elements to genuine transparent alpha, including the blank region inside the oval strokes. Preserve original color, original mango and leaves, shape, placement, outline and lettering verbatim. Keep the white Mangoes lettering on its orange ribbon fully opaque, and keep the shiny mango highlight.”

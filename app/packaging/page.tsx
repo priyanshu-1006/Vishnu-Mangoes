@@ -11,12 +11,12 @@ export const metadata: Metadata = {
 export default function PackagingPage() {
   return (
     <>
-      <section className="page-banner"><div className="wrap"><span className="eyebrow">Demo catalogue</span><h1>Packaging options</h1><p>Explore sample pack sizes and see photos of fruit packing shared by Vishnu Mangoes.</p></div></section>
+      <section className="page-banner"><div className="wrap"><span className="eyebrow">Vishnu Mangoes</span><h1>Packaging options</h1><p>Explore pack sizes and see photos of fruit packing shared by Vishnu Mangoes.</p></div></section>
       <section className="wrap section editorial-grid">
         <Picture className="editorial-photo" photo={{ src: "/images/story/packaging-detail.webp", small: "/images/story/packaging-detail-640.webp", alt: "Illustrative kraft mango box holding fruit in paper dividers" }} sizes="(min-width: 820px) 47vw, 92vw" eager />
         <div>
-          <h2>Choose a sample pack</h2>
-          <p>In the demo catalogue, retail boxes hold 6 or 12 mangoes and wholesale cartons hold 24 or 48. Final sizes and materials are pending confirmation.</p>
+          <h2>Choose a pack</h2>
+          <p>Pack sizes are listed on each product page. Our team confirms current packing and quantities when you enquire on WhatsApp.</p>
           <div className="button-row"><Link className="button button-primary" href="/shop">Retail boxes <ArrowRight size={17} aria-hidden="true" /></Link><Link className="button button-outline" href="/shop?channel=wholesale">Wholesale cartons <ArrowRight size={17} aria-hidden="true" /></Link></div>
         </div>
       </section>

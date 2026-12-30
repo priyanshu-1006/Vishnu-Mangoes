@@ -11,7 +11,7 @@ export interface PictureProps {
   onSettled?: () => void;
 }
 
-export function Picture({ photo, width = 1200, height = 900, sizes, className, eager, priority, onSettled }: PictureProps) {
+export function Picture({ photo, width = photo.width ?? 1200, height = photo.height ?? 900, sizes, className, eager, priority, onSettled }: PictureProps) {
   const candidates = photo.small ? [
     `${photo.small} 640w`,
     ...(photo.medium ? [`${photo.medium.src} ${photo.medium.width}w`] : []),

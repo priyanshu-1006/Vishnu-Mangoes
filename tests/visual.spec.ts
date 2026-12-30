@@ -61,9 +61,9 @@ test("shopping and owner media screens at desktop and mobile widths", async ({ p
   await page.emulateMedia({ reducedMotion: "reduce" });
   for (const width of [390, 1440]) {
     await page.setViewportSize({ width, height: width === 390 ? 844 : 960 });
-    for (const [label, route] of [["shop", "/shop?channel=wholesale"], ["product", "/shop/alphonso"], ["gallery", "/gallery"]]) {
+    for (const [label, route] of [["shop", "/shop?channel=wholesale&category=mangoes"], ["product", "/shop/alphonso"], ["gallery", "/gallery"]]) {
       await page.goto(route);
-      if (label === "shop") await expect(page.locator(".catalogue .product-card")).toHaveCount(3);
+      if (label === "shop") await expect(page.locator(".catalogue .product-card")).toHaveCount(9);
       if (label === "product") await expect(page.locator(".detail-photo img")).toBeVisible();
       await prepare(page);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
@@ -72,7 +72,7 @@ test("shopping and owner media screens at desktop and mobile widths", async ({ p
   }
 });
 
-test("responsive brand, catalogue skeleton and motion preferences", async ({ page }) => {
+test("responsive brand, progressive catalogue rendering and motion preferences", async ({ page }) => {
   await mkdir(screenshots, { recursive: true });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
@@ -108,10 +108,8 @@ test("responsive brand, catalogue skeleton and motion preferences", async ({ pag
   await page.route("**/_next/static/**/*.js", (route) => route.abort());
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/shop");
-  await expect(page.getByText("Loading the catalogue…")).toBeVisible();
-  await expect(page.locator(".skeleton-products .product-card")).toHaveCount(3);
-  await expect(page.locator(".skeleton-filter")).toHaveCount(2);
-  await page.screenshot({ path: `${screenshots}/loading-shop-390.jpg`, quality: 81, type: "jpeg" });
+  await expect(page.getByRole("heading", { name: "Shop mangoes and fruit" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "View Ratnagiri Alphonso" })).toBeVisible();
   await page.goto("/cart");
   await expect(page.getByText("Loading your cart…")).toBeVisible();
   await expect(page.locator(".cart-layout .skeleton-thumb")).toBeVisible();
@@ -158,7 +156,7 @@ for (const theme of ["dark", "light"] as const) test(`mobile first-load performa
         return { file, bytes: data?.encodedBodySize };
       });
       const fcp = performance.getEntriesByName("first-contentful-paint")[0];
-      const offscreenProducts = performance.getEntriesByType("resource").filter(({ name }) => name.includes("/images/products/"));
+      const offscreenProducts = performance.getEntriesByType("resource").filter(({ name }) => name.includes("/images/catalogue/"));
       return {
         lcpMs: Math.round(snapshot.lcp),
         lcpAsset: snapshot.lcpAsset ? new URL(snapshot.lcpAsset).pathname : "text",
