@@ -1,26 +1,9 @@
-import { Suspense } from "react";
-import { ShopCatalogue } from "@/components/store";
-import { CatalogueSkeleton } from "@/components/skeleton";
-import { CatalogueBanner } from "./catalogue-banner";
-import { getPublicCatalogue } from "@/lib/catalogue-server";
-import { pageMetadata } from "@/lib/seo";
+import { ShopLanding, shopMetadata, type ShopPageProps } from "./shop-landing";
 
-export const metadata = pageMetadata({
-  path: "/shop",
-  title: "Buy Mangoes & Fruit in Mumbai",
-  description: "Shop Ratnagiri and Devgad Alphonso mangoes, Kesar, Langra, Dashehari and seasonal fruit from Vishnu Mangoes in Mumbai. Explore retail and wholesale packs.",
-});
-
-async function Catalogue() {
-  const products = (await getPublicCatalogue()).filter((product) => product.active);
-  return <ShopCatalogue products={products} />;
+export function generateMetadata({ searchParams }: ShopPageProps) {
+  return shopMetadata(searchParams);
 }
 
-export default function ShopPage() {
-  return (
-    <>
-      <CatalogueBanner />
-      <Suspense fallback={<CatalogueSkeleton />}><Catalogue /></Suspense>
-    </>
-  );
+export default function ShopPage(props: ShopPageProps) {
+  return <ShopLanding {...props} />;
 }

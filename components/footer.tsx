@@ -13,8 +13,8 @@ export function Footer() {
         </div>
         <nav aria-label="Shop links">
           <h2>Shop</h2>
-          <Link href="/shop">All mangoes</Link>
-          <Link href="/shop?category=fruit">Other fruit</Link>
+          <Link href="/shop/mangoes">All mangoes</Link>
+          <Link href="/shop/fruit">Other fruit</Link>
           <Link href="/shop?channel=wholesale">Bulk orders</Link>
         </nav>
         <nav aria-label="Brand links">

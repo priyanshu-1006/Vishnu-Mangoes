@@ -71,6 +71,8 @@ Playwright starts the production server on loopback port 3190. Set `PLAYWRIGHT_C
 
 The live storefront and sitemap use `https://www.vishnumangoes.in` as the canonical domain. Product availability updates refresh the sitemap. The cart and admin pages carry a `noindex` directive.
 
+The main catalogue links to `/shop/mangoes` and `/shop/fruit`. Both collections render product links in their initial HTML and appear in the sitemap when they have listed products. Older `?category=` URLs point to the matching collection through their canonical tag. Internal search, sort and variety views carry `noindex` to keep the public catalogue URLs as the search destinations. [Google's ecommerce structure guide](https://developers.google.com/search/docs/specialty/ecommerce/help-google-understand-your-ecommerce-site-structure)
+
 1. Verify `vishnumangoes.in` as a **Domain** property in [Google Search Console](https://search.google.com/search-console) with the DNS record Google provides. For a **URL prefix** property at `https://www.vishnumangoes.in/`, the HTML tag option can use the token from its `content` attribute in Render's `GOOGLE_SITE_VERIFICATION` environment variable. Redeploy after adding the token.
 2. In **Sitemaps**, submit `https://www.vishnumangoes.in/sitemap.xml` for the Domain property, or `sitemap.xml` when Search Console pre-fills the exact `www` URL prefix.
 3. Use **URL inspection** to request indexing for the home page, `/shop` and `/our-story/nanhe-lal-chaurasiya`. Check the indexing report after Google has crawled the updated pages.

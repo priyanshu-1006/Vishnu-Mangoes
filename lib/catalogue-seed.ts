@@ -38,23 +38,35 @@ const mangoes = [
 ];
 
 const fruitEntries = [
-  ["apple", "Apple", "सेब"], ["banana", "Banana", "केला"], ["orange", "Orange", "संतरा"],
-  ["pomegranate", "Pomegranate", "अनार"], ["guava", "Guava", "अमरूद"], ["papaya", "Papaya", "पपीता"],
-  ["watermelon", "Watermelon", "तरबूज"], ["grapes", "Grapes", "अंगूर"], ["pineapple", "Pineapple", "अनानास"],
-  ["coconut", "Coconut", "नारियल"], ["lychee", "Lychee", "लीची", "litchi"],
-  ["sapota", "Sapota / Chikoo", "चीकू", "chiku sapodilla"], ["pear", "Pear", "नाशपाती"],
-  ["muskmelon", "Muskmelon", "खरबूजा", "musk melon cantaloupe"], ["strawberry", "Strawberry", "स्ट्रॉबेरी"],
-  ["kiwi", "Kiwi", "कीवी", "kiwifruit"], ["cherry", "Cherry", "चेरी"], ["fig", "Fig", "अंजीर"],
-  ["jamun", "Jamun (Black Plum)", "जामुन", "java plum jambolan"], ["avocado", "Avocado", "एवोकाडो"],
-  ["dragon-fruit", "Dragon Fruit", "ड्रैगन फ्रूट", "pitaya pitahaya"],
+  ["apple", "Apple", "सेब", "For sliced snacks, fruit trays and baking. Ask about the apple variety and size in the current lot."],
+  ["banana", "Banana", "केला", "For fruit bowls, milkshakes or baking. Tell us when you plan to use them so you can check the ripeness before ordering."],
+  ["orange", "Orange", "संतरा", "Serve the segments whole or squeeze them for juice. Ask about the variety and size when enquiring."],
+  ["pomegranate", "Pomegranate", "अनार", "Use the jewel-like arils in salads, chaat or drinks. Choose a pack by the weight of the whole fruit."],
+  ["guava", "Guava", "अमरूद", "Slice for guava chaat or blend into a drink. Ask whether the current lot has pink or white flesh."],
+  ["papaya", "Papaya", "पपीता", "Ripe papaya can be served in slices or cubes. Ask about ripeness and fruit size when ordering by the piece."],
+  ["watermelon", "Watermelon", "तरबूज", "A whole fruit to cut into wedges or cubes for sharing. Ask about approximate size before choosing your quantity."],
+  ["grapes", "Grapes", "अंगूर", "An easy fruit for snacking and platters. Ask about the grape colour and whether the current variety is seedless."],
+  ["pineapple", "Pineapple", "अनानास", "Cut a whole pineapple into rings or chunks for a platter, juice or cooking. Choose the quantity by the piece."],
+  ["coconut", "Coconut", "नारियल", "Ask which type is available. Tender coconuts are used for drinking, while mature coconuts are commonly grated for cooking."],
+  ["lychee", "Lychee", "लीची", "Peel the outer shell to reach the juicy flesh. The whole fruit is sold by weight.", "litchi"],
+  ["sapota", "Sapota / Chikoo", "चीकू", "Soft when ripe, chikoo can be eaten by the spoonful or blended into a milkshake.", "chiku sapodilla"],
+  ["pear", "Pear", "नाशपाती", "Slice for a fruit plate or poach for dessert. Ask which pear variety is available if texture matters for your recipe."],
+  ["muskmelon", "Muskmelon", "खरबूजा", "A whole melon for chilled wedges or fruit bowls. Ask about approximate fruit size when choosing pieces.", "musk melon cantaloupe"],
+  ["strawberry", "Strawberry", "स्ट्रॉबेरी", "For topping desserts, blending into drinks or serving fresh. Ask about the current batch before ordering for an event."],
+  ["kiwi", "Kiwi", "कीवी", "Slice for a fruit platter or scoop the flesh straight from the skin. Ask whether green or gold kiwi is available.", "kiwifruit"],
+  ["cherry", "Cherry", "चेरी", "Serve fresh or remove the pits for use in a dessert. Check the current lot before ordering a larger pack."],
+  ["fig", "Fig", "अंजीर", "Fresh figs can be served halved on a platter or paired with cheese. Ask about ripeness if you plan to serve them on a specific day."],
+  ["jamun", "Jamun (Black Plum)", "जामुन", "A dark-skinned fruit often served fresh with a little salt. Jamun has a central seed.", "java plum jambolan"],
+  ["avocado", "Avocado", "एवोकाडो", "Slice for salads or mash for a spread. Ask about the current ripeness if you need avocados ready for a specific day."],
+  ["dragon-fruit", "Dragon Fruit", "ड्रैगन फ्रूट", "Scoop the flesh into a fruit bowl or slice it for serving. Ask which flesh colour is available.", "pitaya pitahaya"],
 ];
 
-const fruits = fruitEntries.map(([slug, name, hindi, keywords]): Product => {
+const fruits = fruitEntries.map(([slug, name, hindi, summary, keywords]): Product => {
   const byPiece = ["coconut", "watermelon", "pineapple", "papaya", "muskmelon"].includes(slug);
   return {
     id: `f-${slug}`, slug, name, hindi, variety: name, category: "fruit" satisfies Category,
-    summary: "Available to enquire in retail and wholesale packs.",
-    description: `Choose a retail or wholesale quantity of ${name.toLowerCase()}. Vishnu Mangoes confirms the current lot and rate on WhatsApp.`,
+    summary,
+    description: `${summary} Compare retail and wholesale packs and confirm the current price with Vishnu Mangoes on WhatsApp.`,
     searchTerms: keywords ?? "", images: photos[slug] ? [photos[slug]] : [],
     active: true, featured: false,
     variants: [

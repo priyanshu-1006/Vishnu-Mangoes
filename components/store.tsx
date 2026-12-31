@@ -4,20 +4,26 @@ import { RouteLink as Link } from "./route-transition";
 import { ArrowLeft, ArrowRight, MessageCircle, Minus, Plus, Search, ShoppingBag, SlidersHorizontal } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { availableVariants, cartLineLimit, channelFrom, findCartVariant, priceRange, productHref, quantityLimit, searchableProducts, type Channel, type Photo, type Product } from "@/lib/catalog";
+import { availableVariants, cartLineLimit, categoryFrom, channelFrom, collectionHref, findCartVariant, priceRange, productHref, quantityLimit, searchableProducts, type Category, type Channel, type Photo, type Product } from "@/lib/catalog";
 import { useCart } from "./cart-state";
 import { Picture } from "./photo";
 import { MissingPhoto, ProductCard } from "./product-card";
 import { CartSkeleton } from "./skeleton";
 
-export function ShopCatalogue({ products }: { products: Product[] }) {
+const categoryLinks = [
+  { label: "All products" },
+  { category: "mangoes", label: "Mangoes" },
+  { category: "fruit", label: "Other fruit" },
+] as const satisfies readonly { category?: Category; label: string }[];
+
+export function ShopCatalogue({ products, collection }: { products: Product[]; collection?: Category }) {
   const pathname = usePathname();
   const params = useSearchParams();
   const channel = channelFrom(params.get("channel") ?? undefined);
   const query = params.get("q") ?? "";
   const searchInput = useRef<HTMLInputElement>(null);
   const variety = params.get("variety") ?? "";
-  const category = params.get("category") ?? "";
+  const category = collection ?? categoryFrom(params.get("category") ?? undefined);
   const sort = params.get("sort") ?? "featured";
   const categoryProducts = products.filter((product) => !category || product.category === category);
   const channelProducts = searchableProducts(categoryProducts, "", channel);
@@ -34,13 +40,13 @@ export function ShopCatalogue({ products }: { products: Product[] }) {
     });
   }
 
-  function url(updates: Record<string, string>, currentParams = params.toString()) {
+  function url(updates: Record<string, string>, currentParams = params.toString(), path = pathname) {
     const next = new URLSearchParams(currentParams);
     for (const [key, value] of Object.entries(updates)) {
       if (value) next.set(key, value);
       else next.delete(key);
     }
-    return next.size ? `${pathname}?${next}` : pathname;
+    return next.size ? `${path}?${next}` : path;
   }
 
   function update(key: string, value: string) {
@@ -62,9 +68,10 @@ export function ShopCatalogue({ products }: { products: Product[] }) {
       </nav>
       <p className="channel-copy">{channel === "retail" ? "Browse fruit for home, sharing and gifting." : "Browse bulk packs for retailers, events and businesses."}</p>
       <nav className="catalogue-categories" aria-label="Product categories">
-        {[["", "All products"], ["mangoes", "Mangoes"], ["fruit", "Other fruit"]].map(([key, label]) => (
-          <Link key={label} href={url({ category: key, variety: "" })} scroll={false} aria-current={category === key ? "page" : undefined}>{label}</Link>
-        ))}
+        {categoryLinks.map((item) => {
+          const key = "category" in item ? item.category : undefined;
+          return <Link key={item.label} href={url({ category: "", variety: "" }, params.toString(), collectionHref(key))} scroll={false} aria-current={category === key ? "page" : undefined}>{item.label}</Link>;
+        })}
       </nav>
       <div className="catalogue-controls">
         <div className="search-field" role="search" aria-label="Search shop">

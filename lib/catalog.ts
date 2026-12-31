@@ -49,6 +49,18 @@ export function channelFrom(value?: string): Channel {
   return value === "wholesale" ? "wholesale" : "retail";
 }
 
+export function categoryFrom(value?: string | string[]): Category | undefined {
+  return value === "mangoes" || value === "fruit" ? value : undefined;
+}
+
+export function collectionHref(category?: Category) {
+  return category ? `/shop/${category}` : "/shop";
+}
+
+export function isBrowsable(product: Product) {
+  return product.active && product.variants.some(({ active }) => active);
+}
+
 export function availableVariants(product: Product, channel: Channel) {
   return product.variants.filter((variant) => variant.active && variant.channel === channel);
 }

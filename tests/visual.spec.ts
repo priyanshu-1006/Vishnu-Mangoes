@@ -82,7 +82,8 @@ test("responsive brand, progressive catalogue rendering and motion preferences",
   await expect(headerBrand.locator("img")).toHaveAttribute("src", "/images/vishnu-mangoes-logo.webp");
   await expect(headerBrand.locator("img")).toHaveAttribute("alt", "");
   await expect(page.getByRole("contentinfo").getByRole("img", { name: "Vishnu Mangoes" })).toHaveAttribute("src", "/images/vishnu-mangoes-logo.webp");
-  await expect(page.locator('link[rel="icon"]')).toHaveAttribute("href", /\/icon\.png/);
+  await expect(page.locator('link[rel="icon"][href^="/favicon.ico"]')).toHaveCount(1);
+  await expect(page.locator('link[rel="icon"][href^="/icon.png"]')).toHaveCount(1);
   await expect(page.getByRole("heading", { name: "A taste of summer." })).toBeVisible();
   const typed = await page.locator(".hero-typed").evaluate((phrase) => {
     const letters = Array.from(phrase.querySelectorAll(".hero-letter"));
