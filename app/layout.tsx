@@ -8,6 +8,7 @@ import { site } from "@/lib/site";
 import { themeBootScript } from "@/lib/theme";
 import "./globals.css";
 import "./storefront-theme.css";
+import "./catalogue-studio.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),

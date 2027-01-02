@@ -3,7 +3,7 @@ export const site = {
   url: "https://www.vishnumangoes.in",
   city: "Mumbai",
   region: "Maharashtra",
-  position: "Ratnagiri & Devgadh Alphonso mango specialist",
+  position: "Mumbai’s Ratnagiri & Devgad Alphonso specialist",
   whatsappNumber: "919892142473",
   whatsappDisplay: "+91 98921 42473",
 } as const;

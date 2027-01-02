@@ -64,7 +64,7 @@ test("shopping and owner media screens at desktop and mobile widths", async ({ p
     for (const [label, route] of [["shop", "/shop?channel=wholesale&category=mangoes"], ["product", "/shop/alphonso"], ["gallery", "/gallery"]]) {
       await page.goto(route);
       if (label === "shop") await expect(page.locator(".catalogue .product-card")).toHaveCount(9);
-      if (label === "product") await expect(page.locator(".detail-photo img")).toBeVisible();
+      if (label === "product") await expect(page.locator(".detail-photo img:visible")).toBeVisible();
       await prepare(page);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
       await page.screenshot({ path: `${screenshots}/${label}-${width}.jpg`, type: "jpeg", quality: 80, fullPage: true });
@@ -76,6 +76,8 @@ test("responsive brand, progressive catalogue rendering and motion preferences",
   await mkdir(screenshots, { recursive: true });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
+  await expect(page.getByRole("banner")).toHaveCSS("position", "sticky");
+  await expect(page.locator(".header-inner")).toHaveCSS("border-top-left-radius", "20px");
   const headerBrand = page.getByRole("banner").getByRole("link", { name: /^Vishnu Mangoes$/i });
   await expect(headerBrand.getByText("Vishnu", { exact: true })).toBeVisible();
   await expect(headerBrand.getByText("Mangoes", { exact: true })).toBeVisible();
@@ -84,7 +86,7 @@ test("responsive brand, progressive catalogue rendering and motion preferences",
   await expect(page.getByRole("contentinfo").getByRole("img", { name: "Vishnu Mangoes" })).toHaveAttribute("src", "/images/vishnu-mangoes-logo.webp");
   await expect(page.locator('link[rel="icon"][href^="/favicon.ico"]')).toHaveCount(1);
   await expect(page.locator('link[rel="icon"][href^="/icon.png"]')).toHaveCount(1);
-  await expect(page.getByRole("heading", { name: "A taste of summer." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Alphonso from the Konkan." })).toBeVisible();
   const typed = await page.locator(".hero-typed").evaluate((phrase) => {
     const letters = Array.from(phrase.querySelectorAll(".hero-letter"));
     const animations = letters.map((letter) => letter.getAnimations().find((animation) =>
@@ -100,7 +102,7 @@ test("responsive brand, progressive catalogue rendering and motion preferences",
     return [visibleAt(0), visibleAt(330), visibleAt(1000)];
   });
   expect(typed).toEqual([0, 3, 7]);
-  const firstPhoto = page.locator(".featured .deferred-picture").first();
+  const firstPhoto = page.locator(".featured .card-image.deferred-picture").first();
   await expect(firstPhoto.locator("img")).toHaveCount(0);
   await firstPhoto.scrollIntoViewIfNeeded();
   await expect(firstPhoto.locator("img")).toBeVisible();

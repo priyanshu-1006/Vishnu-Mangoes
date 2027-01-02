@@ -7,11 +7,11 @@ test("light mode has its own homepage and persists through shopping and reload",
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: "A taste of summer." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Alphonso from the Konkan." })).toBeVisible();
   await page.getByRole("button", { name: "Switch to light mode" }).click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
-  await expect(page.getByRole("heading", { name: "Make it mango season." })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "A taste of summer." })).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "The Alphonso season." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Alphonso from the Konkan." })).toHaveCount(0);
   await expect(page.getByRole("link", { name: /wholesale fruit/i })).toBeVisible();
 
   for (const width of [280, 320, 390, 667, 768, 1440]) {
@@ -62,10 +62,8 @@ test("the mango tree loader animates for page links, search and history", async 
   await expect(loader).toBeVisible();
   await expect(loader.getByText("Satisfaction level")).toBeVisible();
   await expect(loader.locator(".route-fruit")).toHaveCount(3);
-  const scene = await loader.evaluate(async (element) => {
-    await element.querySelector("img")?.decode();
-    return element.getAnimations({ subtree: true }).map((animation) => {
-      if (!(animation instanceof CSSAnimation)) return "";
+  const scene = await loader.evaluate((element) => {
+    return element.getAnimations({ subtree: true }).filter((animation) => animation instanceof CSSAnimation).map((animation) => {
       animation.pause();
       animation.currentTime = 390;
       return animation.animationName;
@@ -83,16 +81,16 @@ test("the mango tree loader animates for page links, search and history", async 
   await expect(page).toHaveURL(/\/$/);
   await expect(loader).toHaveCount(0);
   await page.getByRole("button", { name: "Search", exact: true }).click();
-  await page.getByRole("searchbox", { name: "Search the catalogue" }).fill("kesar");
+  await page.getByRole("searchbox", { name: "Search the catalogue" }).fill("langra");
   await page.getByRole("searchbox", { name: "Search the catalogue" }).press("Enter");
   await expect(loader).toBeVisible();
-  await expect(page).toHaveURL(/\/shop\?q=kesar/);
+  await expect(page).toHaveURL(/\/shop\?q=langra/);
   await expect(loader).toHaveCount(0);
 
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.getByRole("link", { name: "View Kesar Mangoes" }).click();
+  await page.getByRole("link", { name: "View Langra Mangoes" }).click();
   await expect(loader).toBeVisible();
   expect(await loader.locator(".route-fruit").first().evaluate((fruit) => getComputedStyle(fruit).animationName)).toBe("none");
-  await expect(page.getByRole("heading", { name: "Kesar Mangoes", level: 1 })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Langra Mangoes", level: 1 })).toBeVisible();
   await expect(loader).toHaveCount(0);
 });

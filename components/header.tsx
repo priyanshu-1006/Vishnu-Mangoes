@@ -15,6 +15,7 @@ const navigation = [
   { href: "/shop", label: "Shop" },
   { href: "/our-story", label: "Our Story" },
   { href: "/gallery", label: "Gallery" },
+  { href: "/blog", label: "Blog" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -97,7 +98,7 @@ function SearchPanel({ onClose }: { onClose: () => void }) {
       <form className="search-field" role="search" onSubmit={submit}>
         <Search size={20} aria-hidden="true" />
         <label className="sr-only" htmlFor="site-search">Search the catalogue</label>
-        <input id="site-search" type="search" placeholder="Try Alphonso, Kesar or apple" value={query} maxLength={120} onChange={(event) => { setFailed(false); setQuery(event.target.value); }} data-initial-focus />
+        <input id="site-search" type="search" placeholder="Try Alphonso, Payri or apple" value={query} maxLength={120} onChange={(event) => { setFailed(false); setQuery(event.target.value); }} data-initial-focus />
         {query && <button className="icon-button" type="button" aria-label="Clear search" onClick={() => { setQuery(""); document.getElementById("site-search")?.focus(); }}><X size={18} /></button>}
       </form>
       <p className="overlay-label" role="status">

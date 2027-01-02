@@ -7,6 +7,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { availableVariants, cartLineLimit, categoryFrom, channelFrom, collectionHref, findCartVariant, priceRange, productHref, quantityLimit, searchableProducts, type Category, type Channel, type Photo, type Product } from "@/lib/catalog";
 import { useCart } from "./cart-state";
 import { Picture } from "./photo";
+import { CatalogueFrame } from "./catalogue-frame";
 import { MissingPhoto, ProductCard } from "./product-card";
 import { CartSkeleton } from "./skeleton";
 
@@ -163,14 +164,19 @@ export function ProductDetail({ product, initialChannel }: { product: Product; i
       <Link className="back-link text-link" href={channel === "wholesale" ? "/shop?channel=wholesale" : "/shop"}><ArrowLeft size={16} aria-hidden="true" /> Back to shop</Link>
       <div className="product-detail">
         <div>
-          {photo ? <ProductPhoto key={photo.src} photo={photo} /> : <MissingPhoto className="detail-photo" />}
+          {photoIndex === 0 ? (
+            <CatalogueFrame hasPhoto={Boolean(photo)} finished={photo?.studioIllustration}>
+              {photo ? <ProductPhoto key={photo.src} photo={photo} /> : <MissingPhoto className="detail-photo" />}
+            </CatalogueFrame>
+          ) : photo && <ProductPhoto key={photo.src} photo={photo} />}
           {product.images.length > 1 && <div className="thumbnails" aria-label="Product photos">
             {product.images.map((item, index) => (
-              <button key={item.src} type="button" className="thumbnail" aria-pressed={photoIndex === index} aria-label={index === 0 ? "Show mango photo" : "Show packaging photo"} onClick={() => setPhotoIndex(index)}>
+              <button key={item.src} type="button" className="thumbnail" aria-pressed={photoIndex === index} aria-label={index === 0 ? "Show mango photo" : index === 1 ? "Show packaging photo" : `Show ${item.alt.toLowerCase()}`} onClick={() => setPhotoIndex(index)}>
                 <Picture photo={{ ...item, alt: "" }} sizes="84px" />
               </button>
             ))}
           </div>}
+          {photo?.studioIllustration && <p className="photo-credit">Catalogue illustration. Fruit appearance varies by lot.{photo.reference && <> Based on <a href={photo.reference.href}>{photo.reference.label}</a>.</>}</p>}
           {photo?.credit && <p className="photo-credit">Reference photo by <a href={photo.credit.source}>{photo.credit.author}</a>. {photo.credit.licenseUrl ? <a href={photo.credit.licenseUrl}>{photo.credit.license}</a> : photo.credit.license}. Resized and cropped for display.</p>}
         </div>
         <div className="detail-copy">

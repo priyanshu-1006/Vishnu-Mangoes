@@ -1,14 +1,10 @@
 {
   "alphonso": {
-    "src": "/images/catalogue/alphonso.webp",
-    "alt": "Alphonso mango",
-    "credit": {
-      "author": "G patkar",
-      "source": "https://commons.wikimedia.org/wiki/File:Alphonso_mango.jpg",
-      "license": "Public domain"
-    },
-    "width": 652,
-    "height": 552
+    "src": "/images/catalogue/alphonso-supplied.webp",
+    "alt": "Whole golden Alphonso mangoes and a cubed mango cheek on a wooden plate",
+    "width": 1120,
+    "height": 1400,
+    "mobile": { "src": "/images/catalogue/alphonso-supplied-480.webp", "width": 480 }
   },
   "apple": {
     "src": "/images/catalogue/apple.webp",

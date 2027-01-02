@@ -4,12 +4,26 @@ export type Category = "mangoes" | "fruit";
 export interface Photo {
   src: string;
   alt: string;
+  studioIllustration?: boolean;
+  reference?: { href: string; label: string };
   width?: number;
   height?: number;
   credit?: { author: string; source: string; license: string; licenseUrl?: string };
   small?: string;
   medium?: { src: string; width: number };
   mobile?: { src: string; width: number; compact?: { src: string; width: number } };
+}
+
+export function catalogueStudioPhoto(slug: string, name: string, reference?: Photo["reference"]): Photo {
+  return {
+    src: `/images/catalogue/studio/${slug}.webp`,
+    small: `/images/catalogue/studio/${slug}-640.webp`,
+    alt: `Catalogue illustration of ${name}`,
+    studioIllustration: true,
+    reference,
+    width: 960,
+    height: 720,
+  };
 }
 
 export interface Variant {

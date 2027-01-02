@@ -4,10 +4,10 @@ export const collections = {
   mangoes: {
     label: "Mangoes",
     title: "Alphonso & Other Mangoes in Mumbai",
-    description: "Compare Ratnagiri and Devgad Alphonso, Kesar, Langra, Dashehari and other mangoes from Vishnu Mangoes. Browse retail boxes and wholesale cartons in Mumbai.",
+    description: "Compare Ratnagiri and Devgad Alphonso, Payri, Langra and Dashehari mangoes. Browse retail boxes and wholesale cartons from Vishnu Mangoes in Mumbai.",
     guideHeading: "Choosing a mango box or carton",
     guide: [
-      "Start with the variety. The Ratnagiri and Devgad listings show the two Alphonso origins separately, so you can ask for the origin you prefer when you enquire. Compare Kesar, Langra and Dashehari using the pack sizes and reference photos on their listings.",
+      "Start with the variety. The Ratnagiri and Devgad listings show the two Alphonso origins separately, so you can ask for the origin you prefer. Compare packs for Payri, Langra and Dashehari, and see reference photos where available.",
       "For home or gifting, compare the retail boxes on each product page. For a shop, event or resale, select Wholesale to see larger cartons. The Mumbai team confirms the current lot, ripeness, final price and delivery options on WhatsApp.",
     ],
   },

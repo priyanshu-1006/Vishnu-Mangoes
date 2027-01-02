@@ -18,7 +18,7 @@ export async function shopMetadata(searchParams: ShopPageProps["searchParams"], 
   const metadata = pageMetadata({
     path: collectionHref(category),
     title: details ? details.title : "Buy Mangoes & Fruit in Mumbai",
-    description: details ? details.description : "Shop Ratnagiri and Devgad Alphonso mangoes, Kesar, Langra, Dashehari and seasonal fruit from Vishnu Mangoes in Mumbai. Explore retail and wholesale packs.",
+    description: details ? details.description : "Shop Ratnagiri and Devgad Alphonso mangoes, Payri, Langra, Dashehari and seasonal fruit from Vishnu Mangoes in Mumbai. Explore retail and wholesale packs.",
   });
   const filtered = Boolean(params.q || params.variety || params.sort);
   const empty = category && !(await getPublicCatalogue()).some((product) => product.category === category && isBrowsable(product));

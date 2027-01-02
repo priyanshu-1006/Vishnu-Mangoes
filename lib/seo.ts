@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { site, siteUrl } from "./site";
 
-export const homeTitle = "Vishnu Mangoes | Alphonso Mangoes & Fresh Fruit in Mumbai";
+export const homeTitle = "Vishnu Mangoes | Ratnagiri & Devgad Alphonso in Mumbai";
 export const homeDescription = "Vishnu Mangoes is a Mumbai fruit business specialising in Ratnagiri and Devgad Alphonso mangoes. Browse mangoes and seasonal fruit for retail or wholesale and enquire on WhatsApp.";
 
 const mangoImage = {

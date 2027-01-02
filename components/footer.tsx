@@ -23,6 +23,7 @@ export function Footer() {
           <Link href={owner.path}>Meet the owner</Link>
           <Link href="/gallery">Gallery</Link>
           <Link href="/packaging">Packaging options</Link>
+          <Link href="/blog">Mango buying guides</Link>
           <Link href="/shop?channel=wholesale">Wholesale</Link>
         </nav>
         <nav aria-label="Help links">

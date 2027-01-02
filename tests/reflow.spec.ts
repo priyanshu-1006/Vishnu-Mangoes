@@ -23,7 +23,7 @@ async function checkRoute(page: Page, route: string, width: number, textScale = 
   const layout = await page.evaluate(async () => {
     await document.fonts.ready;
     const viewport = document.documentElement.clientWidth;
-    const components = ".header-inner,.hero-copy,.hero h1,.shortcut-links a,.section-heading,.catalogue-controls,.catalogue-selects,.add-row,.cart-item,.cart-summary,.market-callout,.gallery-card,.editorial-grid,.footer-grid";
+    const components = ".header-inner,.hero-copy,.hero h1,.shortcut-links a,.section-heading,.catalogue-controls,.catalogue-selects,.product-card,.card-copy,.product-detail,.variant-option,.add-row,.cart-item,.cart-summary,.market-callout,.gallery-card,.editorial-grid,.footer-grid";
     return {
       viewport,
       pageWidth: document.documentElement.scrollWidth,

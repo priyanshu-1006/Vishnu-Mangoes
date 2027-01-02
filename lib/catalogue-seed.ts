@@ -1,7 +1,18 @@
-import type { Category, Photo, Product, Variant } from "./catalog";
+import { catalogueStudioPhoto, type Category, type Photo, type Product, type Variant } from "./catalog";
 import photoEntries from "./catalogue-photos.json";
+import { alphonsoPackaging } from "./packaging-photos";
 
 const photos = photoEntries as Record<string, Photo>;
+const mangoStudioReferences: Partial<Record<string, NonNullable<Photo["reference"]>>> = {
+  "ratnagiri-alphonso": { label: "Maharashtra ODOP’s Ratnagiri Alphonso photo", href: "https://testmaitri.mahaitgov.in/PDF/ODOP%20Coffee_Table%20Book_18042024.pdf#page=29" },
+  "devgad-alphonso": { label: "Devgad growers’ cooperative photo", href: "https://commons.wikimedia.org/wiki/File:Devgad_Alphonso_Mango_Original_Pic_by_Devgad_Taluka_Mango_Growers_Co-op_Society.jpg" },
+  "kerala-happus": { label: "Kerala Alphonso photo by NCB Fruits Pune", href: "https://www.instagram.com/p/Df4ZRI8o1g0/" },
+  malavi: { label: "Supplied Malavi reference photo", href: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS1k7NmZ3zpJkiwAn7eCJZgGDkEtfaIvCQ1F-ac-l_kAwMb_LFrRQ0RWHHM&s=10" },
+  payri: { label: "OECD’s labelled Pairi photo", href: "https://www.oecd.org/content/dam/oecd/en/publications/reports/2012/09/mangoes_g1g15739/9789264128354-en-fr.pdf#page=45" },
+  langra: { label: "Langra photo by Salil Kumar Mukherjee", href: "https://commons.wikimedia.org/wiki/File:A_%27Langra%27_mango.jpg" },
+  dashehari: { label: "Dashehari photo by Salil Kumar Mukherjee", href: "https://commons.wikimedia.org/wiki/File:%27Dasheri%27_mango_(sliced).jpg" },
+  banganapalli: { label: "Banganapalli variety reference photo", href: "https://commons.wikimedia.org/wiki/File:GntMango2.jpg" },
+};
 const packaging: Photo = {
   src: "/images/story/packaging-detail.webp",
   small: "/images/story/packaging-detail-640.webp",
@@ -18,20 +29,22 @@ function packs(prefix: string): Variant[] {
 }
 
 function mango(slug: string, name: string, variety: string, prefix: string, summary: string, searchTerms: string, featured = false): Product {
-  const photo = photos[slug];
+  const reference = mangoStudioReferences[slug];
+  const photo = reference ? catalogueStudioPhoto(slug, name, reference) : photos[slug];
+  const packPhotos = ["alphonso", "ratnagiri-alphonso", "devgad-alphonso"].includes(slug) ? alphonsoPackaging : [packaging];
   return {
     id: `m-${slug}`, slug, name, variety, summary, description: summary, searchTerms, category: "mangoes",
-    images: photo ? [photo, packaging] : [], active: true, featured, variants: packs(prefix),
+    images: photo ? [photo, ...packPhotos] : [], active: true, featured, variants: packs(prefix),
   };
 }
 
 const mangoes = [
   mango("ratnagiri-alphonso", "Ratnagiri Alphonso", "Ratnagiri Alphonso", "ra", "Aromatic Alphonso from Ratnagiri, with rich golden flesh.", "hapus happus hafoos konkan alphanso हापूस आम", true),
   mango("devgad-alphonso", "Devgad Alphonso", "Devgad Alphonso", "de", "Fragrant Alphonso from Devgad in the Konkan.", "devgadh deogad hapus happus konkan alphanso", true),
-  mango("alphonso", "Alphonso Mangoes", "Alphonso", "al", "Rich, aromatic and smooth golden mangoes.", "hapus happus hafoos alphanso आम"),
+  mango("alphonso", "Alphonso Mangoes", "Alphonso", "al", "Rich, aromatic and smooth golden mangoes.", "hapus happus hafoos alphanso आम", true),
   mango("kerala-happus", "Kerala Happus", "Kerala Happus", "kh", "Ask us about the current Kerala Happus lot.", "kerla kerala hapus hapuz alphonso"),
   mango("malavi", "Malavi Mango", "Malavi", "ma", "Ask us about the current Malavi mango lot.", "malawi malavi मलावी"),
-  mango("kesar", "Kesar Mangoes", "Kesar", "ke", "Fragrant mangoes with saffron-coloured flesh.", "kesr kesar saffron aamras केसर", true),
+  mango("payri", "Payri Mangoes", "Payri", "py", "Also called Pairi. Compare box sizes and ask about the current lot for aamras.", "pairi paayri payari pairie पायरी आम"),
   mango("langra", "Langra Mangoes", "Langra", "la", "Aromatic mangoes known for green skin even when ripe.", "langda langra langara लंगड़ा"),
   mango("dashehari", "Dashehari Mangoes", "Dashehari", "da", "A slender, fragrant mango with sweet flesh.", "dashari dasheri dusheri dasehri दशहरी"),
   mango("banganapalli", "Banganapalli Mangoes", "Banganapalli", "ba", "Elongated yellow mangoes with gentle sweetness and firm flesh.", "banaganapalle benishan banginapalli safeda"),
@@ -67,7 +80,7 @@ const fruits = fruitEntries.map(([slug, name, hindi, summary, keywords]): Produc
     id: `f-${slug}`, slug, name, hindi, variety: name, category: "fruit" satisfies Category,
     summary,
     description: `${summary} Compare retail and wholesale packs and confirm the current price with Vishnu Mangoes on WhatsApp.`,
-    searchTerms: keywords ?? "", images: photos[slug] ? [photos[slug]] : [],
+    searchTerms: keywords ?? "", images: [catalogueStudioPhoto(slug, name)],
     active: true, featured: false,
     variants: [
       { id: `${slug}-retail`, channel: "retail", label: byPiece ? "1 piece" : "1 kg", pricePaise: null, active: true },

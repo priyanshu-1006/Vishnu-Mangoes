@@ -1,10 +1,13 @@
 import { RouteLink as Link } from "@/components/route-transition";
-import { Suspense, type CSSProperties } from "react";
-import { ArrowRight, Boxes, Gift, Leaf, Phone, ShoppingBag } from "lucide-react";
+import { cache, Suspense, type CSSProperties } from "react";
+import { ArrowRight, Boxes, Gift, Leaf, MapPin, Phone, ShoppingBag } from "lucide-react";
 import { DeferredPicture } from "@/components/deferred-picture";
 import { BrandLogo } from "@/components/brand";
 import { ProductCard } from "@/components/product-card";
+import { CatalogueFrame } from "@/components/catalogue-frame";
+import { SpotlightLink } from "@/components/spotlight-link";
 import { StructuredData } from "@/components/structured-data";
+import { isBrowsable, productHref } from "@/lib/catalog";
 import { featuredProducts, readCatalogue } from "@/lib/catalogue-server";
 import { databaseOrNull } from "@/lib/database";
 import { homeDescription, homeTitle, organization, pageMetadata, website } from "@/lib/seo";
@@ -15,7 +18,8 @@ const shortcuts = [
   { href: "/packaging", label: "Packaging options", Icon: Gift },
   { href: "/contact", label: "Contact us", Icon: Phone },
 ];
-const heroAccent = "summer.";
+const heroAccent = "Konkan.";
+const homeCatalogue = cache(async () => (await readCatalogue(databaseOrNull())).map(({ product }) => product));
 
 export const revalidate = 1800;
 export const metadata = pageMetadata({ path: "/", title: homeTitle, description: homeDescription });
@@ -26,16 +30,16 @@ function ShoppingPaths({ theme }: { theme: "dark" | "light" }) {
       <div className="wrap">
         <div className="section-heading paths-heading"><div><h2 id={`shopping-paths-${theme}`}>Shop your way</h2><p>Browse mangoes and seasonal fruit from our Mumbai business, for home or wholesale.</p></div></div>
         <div className="shopping-grid">
-          <Link className="shopping-option retail-option" href="/shop">
+          <SpotlightLink className="shopping-option retail-option" href="/shop">
             <span className="shopping-icon"><ShoppingBag size={24} aria-hidden="true" /></span>
             <span className="shopping-option-copy"><strong>Retail fruit</strong><span>Smaller boxes for home and gifting.</span></span>
             <ArrowRight className="shopping-arrow" size={22} aria-hidden="true" />
-          </Link>
-          <Link className="shopping-option wholesale-option" href="/shop?channel=wholesale">
+          </SpotlightLink>
+          <SpotlightLink className="shopping-option wholesale-option" href="/shop?channel=wholesale">
             <span className="shopping-icon"><Boxes size={24} aria-hidden="true" /></span>
             <span className="shopping-option-copy"><strong>Wholesale fruit</strong><span>Larger packs for shops and events.</span></span>
             <ArrowRight className="shopping-arrow" size={22} aria-hidden="true" />
-          </Link>
+          </SpotlightLink>
         </div>
       </div>
     </section>
@@ -43,11 +47,44 @@ function ShoppingPaths({ theme }: { theme: "dark" | "light" }) {
 }
 
 async function FeaturedSelection() {
-  const entries = await readCatalogue(databaseOrNull());
-  const products = featuredProducts(entries.map(({ product }) => product));
+  const products = featuredProducts(await homeCatalogue());
   return products.length ? (
     <div className="product-grid">{products.map((product) => <ProductCard key={product.id} product={product} deferImage />)}</div>
   ) : <p className="muted">Explore the catalogue for our current selection.</p>;
+}
+
+async function AlphonsoSelection() {
+  const products = (await homeCatalogue()).filter(isBrowsable);
+  const photo = products.find(({ slug }) => slug === "alphonso")?.images[0];
+  const origins = ["ratnagiri-alphonso", "devgad-alphonso"].flatMap((slug) => {
+    const product = products.find((item) => item.slug === slug);
+    return product ? [product] : [];
+  });
+
+  return (
+    <section className="section origin-section" aria-labelledby="origin-title">
+      <div className="wrap origin-grid">
+        <div className="origin-story">
+          <p className="eyebrow"><MapPin size={15} aria-hidden="true" /> Maharashtra’s Konkan coast</p>
+          <h2 id="origin-title">Know your Alphonso</h2>
+          <p>Ratnagiri and Devgad are two origins for the Alphonso mango, also called Hapus. Compare their boxes and ask our Mumbai team about the current lot.</p>
+          <Link className="button button-primary" href="/shop/mangoes">Explore mango varieties <ArrowRight size={17} aria-hidden="true" /></Link>
+        </div>
+        {photo && <CatalogueFrame hasPhoto>
+          <DeferredPicture className="origin-photo" photo={photo} sizes="(min-width: 900px) 42vw, 92vw" />
+        </CatalogueFrame>}
+        {origins.length > 0 && <div className="origin-links">
+          {origins.map((product) => (
+            <SpotlightLink className="origin-link" href={productHref(product)} key={product.id} prefetch={false}>
+              <strong>{product.name}</strong>
+              <span>{product.summary}</span>
+              <ArrowRight size={21} aria-hidden="true" />
+            </SpotlightLink>
+          ))}
+        </div>}
+      </div>
+    </section>
+  );
 }
 
 export default function HomePage() {
@@ -65,7 +102,7 @@ export default function HomePage() {
             <p className="eyebrow">{site.position}</p>
             <h1 id="hero-title">
               <span className="theme-dark-only">
-                A taste of{" "}<br />
+                Alphonso from<br />the{" "}
                 <em className="hero-accent">
                   <span className="sr-only">{heroAccent}</span>
                   <span className="hero-typed" aria-hidden="true">
@@ -75,10 +112,10 @@ export default function HomePage() {
                   </span>
                 </em>
               </span>
-              <span className="theme-light-only">Make it{" "}<br />mango season.</span>
+              <span className="theme-light-only">The Alphonso<br />season.</span>
             </h1>
-            <p className="hero-lead theme-dark-only">Discover the rich flavours of Indian mangoes.</p>
-            <p className="hero-lead theme-light-only">Explore Indian mango varieties, from rich Alphonso to fragrant Kesar, in retail and wholesale packs.</p>
+            <p className="hero-lead theme-dark-only">Explore Ratnagiri and Devgad Hapus, plus seasonal Indian mangoes for home, gifting and wholesale.</p>
+            <p className="hero-lead theme-light-only">Golden, aromatic Hapus from Ratnagiri and Devgad. Choose your variety and box size with our Mumbai team.</p>
             <div className="hero-actions">
               <Link className="button button-primary" href="/shop" prefetch={false}>Shop mangoes <ArrowRight size={19} aria-hidden="true" /></Link>
               <Link className="hero-secondary theme-dark-only" href="#shop-mangoes">Explore our varieties</Link>
@@ -108,6 +145,7 @@ export default function HomePage() {
       </section>
 
       <ShoppingPaths theme="dark" />
+      <Suspense><AlphonsoSelection /></Suspense>
 
       <section className="story-split theme-dark-only" aria-labelledby="story-title">
         <DeferredPicture className="story-image" photo={{ src: "/images/story/mango-crate.webp", small: "/images/story/mango-crate-640.webp", mobile: { src: "/images/story/mango-crate-640.webp", width: 640 }, alt: "Golden mangoes nestled in a wooden crate on linen" }} width={1440} height={960} sizes="(min-width: 768px) 54vw, 100vw" />

@@ -17,6 +17,8 @@ test("public search metadata uses the canonical domain and keeps private screens
   const urls = [...(await sitemap.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map((entry) => entry[1]);
   expect(urls).toEqual(expect.arrayContaining([`${canonicalSite}/`, `${canonicalSite}/shop`, `${canonicalSite}/shop/alphonso`, `${canonicalSite}${ownerPath}`]));
   expect(urls).toEqual(expect.arrayContaining([`${canonicalSite}/shop/mangoes`, `${canonicalSite}/shop/fruit`]));
+  expect(urls).toEqual(expect.arrayContaining([`${canonicalSite}/blog`, `${canonicalSite}/blog/choose-an-alphonso-box`]));
+  expect(urls).not.toContain(`${canonicalSite}/shop/kesar`);
   expect(urls).not.toContain(`${canonicalSite}/cart`);
   expect(urls).not.toContain(`${canonicalSite}/admin`);
   expect(new Set(urls).size).toBe(urls.length);
@@ -57,9 +59,9 @@ test("collections expose matching product links in server HTML and filters keep 
 
   await page.goto("/shop?category=fruit");
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `${canonicalSite}/shop/fruit`);
-  await page.goto("/shop/mangoes?q=kesar");
+  await page.goto("/shop/mangoes?q=langra");
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
-  await expect(page.getByRole("link", { name: "View Kesar Mangoes" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "View Langra Mangoes" })).toBeVisible();
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto("/shop/mangoes");
   await expect(page.getByRole("link", { name: "View Ratnagiri Alphonso" })).toBeVisible();

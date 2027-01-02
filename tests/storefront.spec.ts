@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 
 test("homepage links, search, keyboard dismissal and deep links", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName("A taste of summer.");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName("Alphonso from the Konkan.");
   const search = page.getByRole("button", { name: "Search", exact: true });
   await search.click();
   const dialog = page.getByRole("dialog", { name: "Search mangoes and fruit" });
@@ -11,7 +11,7 @@ test("homepage links, search, keyboard dismissal and deep links", async ({ page 
   await expect(field).toBeFocused();
   await field.fill("DeVgAdH");
   await expect(dialog.getByRole("link", { name: "Devgad Alphonso" })).toBeVisible();
-  await expect(dialog.getByRole("link", { name: "Kesar Mangoes" })).toHaveCount(0);
+  await expect(dialog.getByRole("link", { name: "Langra Mangoes" })).toHaveCount(0);
   await field.fill("absent-fruit");
   await expect(dialog.getByText("No products match your search.")).toBeVisible();
   await dialog.getByRole("button", { name: "Clear search" }).click();
@@ -21,20 +21,24 @@ test("homepage links, search, keyboard dismissal and deep links", async ({ page 
   await expect(search).toBeFocused();
   await page.getByRole("link", { name: "Shop mangoes", exact: true }).click();
   await expect(page).toHaveURL(/\/shop$/);
-  await page.getByRole("searchbox", { name: "Search shop" }).pressSequentially("kesar");
-  await expect(page).toHaveURL(/q=kesar/);
-  await expect(page.getByRole("heading", { name: "Kesar Mangoes" })).toBeVisible();
+  await page.getByRole("searchbox", { name: "Search shop" }).pressSequentially("langra");
+  await expect(page).toHaveURL(/q=langra/);
+  await expect(page.getByRole("heading", { name: "Langra Mangoes" })).toBeVisible();
   await expect(page.locator(".product-card")).toHaveCount(1);
   await page.getByRole("searchbox", { name: "Search shop" }).fill("not-matching");
   await expect(page.getByRole("heading", { name: "No products found" })).toBeVisible();
   await page.getByRole("link", { name: "Clear search and filter" }).click();
   await expect(page.locator(".product-card")).toHaveCount(30);
-  await page.getByRole("combobox", { name: "Variety", exact: true }).selectOption("Kesar");
+  await page.getByRole("searchbox", { name: "Search shop" }).fill("pairi");
+  await expect(page.getByRole("link", { name: "View Payri Mangoes" })).toBeVisible();
+  await page.getByRole("searchbox", { name: "Search shop" }).fill("");
+  await page.getByRole("combobox", { name: "Variety", exact: true }).selectOption("Langra");
   await expect(page.locator(".product-card")).toHaveCount(1);
   await page.getByRole("combobox", { name: "Variety", exact: true }).selectOption("");
-  await page.getByRole("link", { name: "Other fruit", exact: true }).first().click();
-  await page.getByRole("combobox", { name: "Sort products", exact: true }).selectOption("name");
+  await page.getByRole("navigation", { name: "Product categories" }).getByRole("link", { name: "Other fruit" }).click();
+  await expect(page).toHaveURL(/\/shop\/fruit$/);
   await expect(page.locator(".product-card")).toHaveCount(21);
+  await page.getByRole("combobox", { name: "Sort products", exact: true }).selectOption("name");
   await expect(page.locator(".product-card").first()).toContainText("Apple");
   await page.getByRole("searchbox", { name: "Search shop" }).fill("जामुन");
   await expect(page.getByRole("heading", { name: "Jamun (Black Plum)" })).toBeVisible();
@@ -46,8 +50,9 @@ test("retail and wholesale variants, quote pricing, cart persistence and removal
   await page.goto("/shop");
   await page.getByRole("link", { name: "View Alphonso Mangoes" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Alphonso Mangoes");
+  await expect(page.getByRole("img", { name: /Whole golden Alphonso mangoes/ })).toHaveAttribute("src", "/images/catalogue/alphonso-supplied.webp");
   await page.getByRole("button", { name: "Show packaging photo" }).click();
-  await expect(page.getByRole("img", { name: "Example mango carton with protective paper dividers" })).toBeVisible();
+  await expect(page.getByRole("img", { name: "Open Alphonso box with mangoes arranged in rows" })).toBeVisible();
   const add = page.getByRole("button", { name: "Add to cart" });
   await expect(add).toBeDisabled();
   await page.getByRole("radio", { name: /6-mango box/ }).check();
@@ -63,7 +68,7 @@ test("retail and wholesale variants, quote pricing, cart persistence and removal
   await expect(page.getByRole("link", { name: "Cart, 1 item" })).toBeVisible();
   await page.goto("/shop?channel=wholesale");
   await expect(page.getByRole("link", { name: "Wholesale", exact: true }).first()).toHaveAttribute("aria-current", "page");
-  await page.getByRole("link", { name: "View Kesar Mangoes" }).click();
+  await page.getByRole("link", { name: "View Langra Mangoes" }).click();
   await expect(page.getByRole("button", { name: "Wholesale", exact: true })).toHaveAttribute("aria-pressed", "true");
   await page.getByRole("radio", { name: /24-mango carton/ }).check();
   await add.click();
@@ -72,7 +77,7 @@ test("retail and wholesale variants, quote pricing, cart persistence and removal
   await expect(page.getByText("24-mango carton · Wholesale")).toBeVisible();
   await expect(page.getByLabel("What should we call you?")).toBeVisible();
   await expect(page.getByRole("button", { name: "Continue to WhatsApp" })).toBeVisible();
-  await page.getByRole("button", { name: "Remove Kesar Mangoes, 24-mango carton" }).click();
+  await page.getByRole("button", { name: "Remove Langra Mangoes, 24-mango carton" }).click();
   await page.getByRole("button", { name: "Remove Alphonso Mangoes, 6-mango box" }).click();
   await expect(page.getByRole("heading", { name: "Your cart is empty" })).toBeVisible();
   await page.reload();
@@ -116,7 +121,7 @@ test("mobile menu focus and owner gallery playback", async ({ page }) => {
 });
 
 test("automated accessibility checks for primary routes and search overlay", async ({ page }) => {
-  for (const route of ["/", "/shop", "/shop/alphonso", "/cart", "/gallery", "/packaging", "/our-story", "/contact", "/policies"]) {
+  for (const route of ["/", "/shop", "/shop/alphonso", "/cart", "/gallery", "/packaging", "/blog", "/blog/choose-an-alphonso-box", "/our-story", "/contact", "/policies"]) {
     await page.goto(route);
     await expect(page.locator("h1"), route).toHaveCount(1);
     const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();

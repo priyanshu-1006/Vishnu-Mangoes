@@ -51,8 +51,15 @@
   --muted: #425c4d;
   --gold: #fac547;
 }
-:root[data-theme="light"] .site-header { color: #173326; background: #fffdf6; border-color: #e5dcc8; }
-:root[data-theme="light"] .site-header .icon-button:hover { background: #f5eddb; }
+:root[data-theme="light"] .site-header {
+  --nav-surface: rgb(255 253 246 / 0.96);
+  --nav-border: #e3d9c5;
+  --nav-hover: #f3ead5;
+  --nav-accent: #513916;
+  --nav-current: #1d4937;
+  --nav-current-text: #fff9e8;
+  color: #173326;
+}
 :root[data-theme="light"] .theme-toggle { color: #355b40; background: #f3eddc; }
 :root[data-theme="light"] .theme-toggle:hover { border-color: #b99d63; }
 :root[data-theme="light"] .page-banner { color: var(--ink); background: #f3eedc; }
